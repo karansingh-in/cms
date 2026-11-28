@@ -53,6 +53,12 @@ synesis/sessions/{YYYY-MM}  { entries: Session[] }
 - Writes are whole-field `setDoc(..., { merge: true })` from an in-memory snapshot; single user, last-write-wins. Log adds use `arrayUnion` so two devices cannot drop each other's entry.
 - Security rules: read/write only for the owner's uid. No public documents.
 
+### Auth
+
+- Email/password only. The single account is created in the Firebase console; there is no sign-up screen. Google sign-in is out: `signInWithPopup`/redirect is unreliable inside a Capacitor WebView and would need `@capacitor-firebase/authentication` plus a registered SHA-1.
+- `/login` is one form, with a "Forgot password" link that sends the Firebase reset email — no extra screens.
+- Settings loses the old "Lock" button (it was the passcode's client) and gains "Sign out". Signing back in needs a network, so the phone's own lock is the real protection; the sign-out confirmation says so.
+
 ### App data layer
 
 - `lib/firebase.ts`: initialize app, Auth, Firestore with `persistentLocalCache({ tabManager: persistentMultipleTabManager() })`.
@@ -89,7 +95,8 @@ Custom Capacitor plugin `SynesisWidget` (Kotlin), modelled on Haven's `modules/h
 - `SynesisWidgetProvider : AppWidgetProvider` renders a `RemoteViews` layout, reads the file, formats every string in Kotlin, taps open the app.
 - `updatePeriodMillis = 1800000` (Android's floor) plus immediate refresh on every write.
 - 4×2 layout: kicker (day), hero (entries today), 14-day strip as block characters, `3 due · next: Read module 3 notes`, `CGPA 7.96 · need 9.49 in Sem III–VIII`, updated-ago line.
-- Payload: `{ day, today, streak, dots, due, next, cgpa, need, updatedAt }`. Written after each snapshot and on app resume. No-ops on web.
+- Payload: `{ counts: { "YYYY-MM-DD": n, ... } for the last 14 days, streak, due, next, cgpa, need, updatedAt }`. Written after each snapshot and on app resume; no-ops on web.
+- Kotlin applies the same **01:30** day boundary as `lib/day.ts` and derives today's count and the strip from `counts`, so a widget left alone overnight rolls over correctly without the app being opened.
 
 ### Notifications
 
@@ -100,7 +107,9 @@ Custom Capacitor plugin `SynesisWidget` (Kotlin), modelled on Haven's `modules/h
 
 ### Import
 
-Settings → "Import old data": file picker accepting the old `.data/db.json`, shape-validated (arrays of the known keys), written to Firestore in one batch, with a confirmation. This is also the device-migration path if the app is ever reinstalled.
+- First sign-in on an empty account shows one prompt: **Import my old data** or **Start fresh**. Import wins over seeding, so the bundled syllabus is only written when the owner starts fresh — otherwise the old subject would land twice under a different id.
+- Settings keeps the importer for later use: file picker accepting `.data/db.json`, shape-validated, a confirmation that it **replaces** everything currently stored, then one batch write of `synesis/state` plus the month docs.
+- A reinstall does not need import — the data is already in Firestore. The importer is for the first migration and as a manual restore.
 
 ## Build and signing
 
@@ -114,13 +123,13 @@ Settings → "Import old data": file picker accepting the old `.data/db.json`, s
 1. `npx tsc --noEmit`, `npx vitest run` (41 tests unchanged), `npx next build` producing `out/`.
 2. Static smoke: serve `out/` and confirm every route loads and the login guard works.
 3. `gradlew assembleRelease` produces a signed APK.
-4. Emulator (Medium_Phone_API_36): install, sign in, add a log entry, start/stop a timer, toggle a task, confirm the widget payload file and add the widget to the home screen, schedule and fire a test notification.
-5. Firestore rules: unauthenticated REST read must be denied; owner read must succeed.
+4. Emulator (Medium_Phone_API_36): install, sign in with the disposable test account, run the import (which exercises that path), add a log entry, start/stop a timer, toggle a task, confirm the widget payload file, add the widget to the home screen, schedule and fire a test notification.
+5. Firestore rules: unauthenticated REST read denied; owner and test uid reads succeed while developing; the test uid is removed from the rules before the APK is handed over.
 6. Screenshot Today and Log in the app at phone width for a visual check.
 
 ## What the builder still needs
 
-- The Firebase web config, the owner uid, and a disposable test account for emulator verification.
+- Firebase web config, the owner uid, and a disposable test account (uid + password) for emulator verification.
 - Confirmation of package id, app name, notification times, and the widget contents above.
 
 ## Approaches considered

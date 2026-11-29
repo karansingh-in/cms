@@ -4,7 +4,7 @@ import ExportButton from "@/components/export-button";
 import { useData } from "@/components/providers";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { addSelfCourse, bumpSelfCourse, removeSelfCourse, startSession, stopSession } from "@/lib/actions";
+import { addSelfCourse, bumpSelfCourse, removeSelfCourse, removeSubject, startSession, stopSession } from "@/lib/actions";
 import ConfirmSubmit from "@/components/confirm-submit";
 import PrintButton from "@/components/print-button";
 import RunningClock from "@/components/running-clock";
@@ -29,11 +29,8 @@ export default function Study() {
   const fallback = subjects[0]?.code;
 
   return (
-    <main className="pt-7">
-      <div className="flex items-start justify-between gap-4">
-        <h1 className="page-title">Study</h1>
-        <SubjectSheet />
-      </div>
+    <main className="pt-10">
+      <h1 className="page-title">Study</h1>
 
       <section className="mt-7" aria-labelledby="timer">
         <div className="flex items-baseline justify-between">
@@ -95,7 +92,7 @@ export default function Study() {
         {selfCourses.length === 0 ? null : (
           <ul className="mt-2 space-y-2">
             {selfCourses.map((c) => (
-              <li key={c.id} className="tile p-4">
+              <li key={c.id} className="tile tile-clay p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate text-[16px]">{c.title}</p>
@@ -216,14 +213,14 @@ export default function Study() {
           Papers
         </h2>
         {subjects.length === 0 ? (
-          <p className="mt-3 text-[14px] text-ink-2">No subjects yet. Use + above.</p>
+          <p className="mt-3 text-[14px] text-ink-2">No subjects yet. Use + below.</p>
         ) : (
           <ul className="mt-1">
             {subjects.map((s) => {
               const cov = coverage(s, done);
               return (
-                <li key={s.id}>
-                  <Link href={`/study/subject?code=${s.code}`} className="press flex items-baseline justify-between gap-4 border-b border-rule py-4">
+                <li key={s.id} className="flex items-center gap-1 border-b border-rule">
+                  <Link href={`/study/subject?code=${s.code}`} className="press flex min-w-0 flex-1 items-baseline justify-between gap-4 py-4">
                     <span className="min-w-0">
                       <span className="block truncate text-[16px]">{s.name}</span>
                       <span className="mt-0.5 block truncate text-[12px] text-ink-3">
@@ -235,12 +232,24 @@ export default function Study() {
                     </span>
                     <span className="tabular shrink-0 text-[13px] text-ink-3">{Math.round(cov.share * 100)}%</span>
                   </Link>
+                  <form action={removeSubject}>
+                    <input type="hidden" name="id" value={s.id} />
+                    <ConfirmSubmit
+                      label={`Delete ${s.name}`}
+                      message={`Delete "${s.name}" and its topics? This cannot be undone.`}
+                      className="press grid size-10 shrink-0 place-items-center text-ink-3 hover:text-accent"
+                    >
+                      <Trash2 size={15} strokeWidth={1.6} aria-hidden />
+                    </ConfirmSubmit>
+                  </form>
                 </li>
               );
             })}
           </ul>
         )}
       </section>
+
+      <SubjectSheet floating />
     </main>
   );
 }

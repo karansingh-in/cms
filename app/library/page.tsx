@@ -19,7 +19,7 @@ export default function Library() {
   const [projects, links, logs] = [store.listProjects(), store.listLinks(), store.listLogs()]
 
   return (
-    <main className="pt-7">
+    <main className="pt-10">
       <h1 className="page-title">Library</h1>
 
       <Link href="/papers" className="press mt-6 flex items-center gap-4 border-y border-rule py-3.5">

@@ -10,6 +10,7 @@ import { applyTheme, currentTheme } from "@/lib/theme";
 import ReminderToggle from "@/components/reminder-toggle";
 import { useAuth, useData } from "@/components/providers";
 import { cellularAllowed, setCellularAllowed } from "@/lib/paper-files";
+import { tap } from "@/lib/haptics";
 import { store } from "@/lib/store";
 
 export default function Settings() {
@@ -39,7 +40,7 @@ export default function Settings() {
   }
 
   return (
-    <main className="pt-7">
+    <main className="pt-10">
       <h1 className="page-title">Settings</h1>
 
       <section className="mt-8" aria-labelledby="you">
@@ -76,6 +77,7 @@ export default function Settings() {
                 key={option.value}
                 aria-pressed={active}
                 onClick={() => {
+                  tap();
                   applyTheme(option.value);
                   setTheme(option.value);
                   setLocalTheme(option.value);

@@ -30,7 +30,7 @@ export default function Widget() {
   const pct = course ? Math.round((course.done / course.units) * 100) : 0;
 
   return (
-    <main className="pt-7">
+    <main className="pt-10">
       <Link href="/settings" className="text-[14px] text-ink-3">
         Settings
       </Link>

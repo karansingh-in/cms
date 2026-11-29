@@ -114,7 +114,9 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   }, [state, logs]);
 
   const doc = useMemo(() => ({ state: state ?? EMPTY_STATE, logs, sessions }), [state, logs, sessions]);
-  useEffect(() => setSnapshot(doc), [doc]);
+  // Publish before consumers render. In an effect they would read last render's
+  // snapshot and only show the change after the next navigation.
+  setSnapshot(doc);
 
   return (
     <AuthCtx.Provider value={{ user, ready }}>

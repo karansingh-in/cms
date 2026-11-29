@@ -3,19 +3,27 @@
 import { Plus } from "lucide-react";
 import { useRef } from "react";
 import { addSubject } from "@/lib/actions";
+import { confirmed, tap } from "@/lib/haptics";
 
-export default function SubjectSheet() {
+export default function SubjectSheet({ floating = false }: { floating?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
 
   return (
     <>
       <button
-        onClick={() => dialog.current?.showModal()}
+        onClick={() => {
+          tap("medium");
+          dialog.current?.showModal();
+        }}
         aria-label="Add subject"
-        className="press -mr-1 grid size-10 shrink-0 place-items-center rounded-[11px] border border-rule text-ink-2 hover:text-ink"
+        className={
+          floating
+            ? "press fixed bottom-[96px] right-6 z-40 grid size-12 place-items-center rounded-full border border-rule bg-ash text-ink-2 shadow-[0_8px_24px_-10px_rgba(0,0,0,0.6)] hover:border-accent hover:text-accent"
+            : "press -mr-1 grid size-10 shrink-0 place-items-center rounded-[11px] border border-rule text-ink-2 hover:text-ink"
+        }
       >
-        <Plus size={18} strokeWidth={1.9} aria-hidden />
+        <Plus size={floating ? 24 : 18} strokeWidth={1.9} aria-hidden />
       </button>
 
       <dialog
@@ -33,6 +41,7 @@ export default function SubjectSheet() {
           ref={form}
           action={async (data) => {
             await addSubject(data);
+            await confirmed();
             form.current?.reset();
             dialog.current?.close();
           }}

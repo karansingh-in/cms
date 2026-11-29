@@ -29,7 +29,7 @@ function ModulePage() {
   useData();
   const { code, m } = useQuery();
   const found = getModule(store.listSubjects(), code ?? "", Number(m));
-  if (!found) return <main className="pt-7"><p className="text-[15px] text-ink-2">Module not found.</p></main>;
+  if (!found) return <main className="pt-10"><p className="text-[15px] text-ink-2">Module not found.</p></main>;
 
   const { subject, module } = found;
   const triage = buildTriage(module.sections);
@@ -44,7 +44,7 @@ function ModulePage() {
   const share = triage.totalMinutes > 0 ? doneMinutes / triage.totalMinutes : 0;
 
   return (
-    <main className="pt-7">
+    <main className="pt-10">
       <Link href={`/study/subject?code=${subject.code}`} className="text-[14px] text-ink-3">
         {subject.name}
       </Link>

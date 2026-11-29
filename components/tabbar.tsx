@@ -7,6 +7,7 @@ import { useRef, useState, useTransition } from "react";
 import { addLog, addTask } from "@/lib/actions";
 import { store } from "@/lib/store";
 import { useData } from "./providers";
+import { confirmed, tap } from "@/lib/haptics";
 import { addDays, dayLabel, studyDay } from "@/lib/day";
 
 const tabs = [
@@ -48,7 +49,10 @@ export default function TabBar() {
 
           <div className="flex justify-center">
             <button
-              onClick={() => dialog.current?.showModal()}
+              onClick={() => {
+                tap("medium");
+                dialog.current?.showModal();
+              }}
               aria-label="Quick capture"
               className="press -translate-y-5 grid size-[56px] place-items-center rounded-[18px] bg-accent text-paper shadow-[0_10px_24px_-8px_rgba(0,0,0,0.55)] ring-4 ring-paper"
             >
@@ -95,6 +99,7 @@ export default function TabBar() {
             action={(data) =>
               start(async () => {
                 await addTask(data);
+                await confirmed();
                 const title = String(data.get("title") ?? "");
                 const day = String(data.get("dueDay") ?? "");
                 form.current?.reset();
@@ -171,6 +176,7 @@ export default function TabBar() {
             action={(data) =>
               start(async () => {
                 await addLog(data);
+                await confirmed();
                 form.current?.reset();
                 dialog.current?.close();
               })
@@ -239,7 +245,7 @@ function Tab({
   active: boolean;
 }) {
   return (
-    <Link href={href} aria-current={active ? "page" : undefined} className="flex justify-center">
+    <Link href={href} onClick={() => tap()} aria-current={active ? "page" : undefined} className="flex justify-center">
       <span
         className={`press flex h-[56px] w-[68px] flex-col items-center justify-center gap-1 ${
           active ? "text-accent" : "text-ink-3"

@@ -15,7 +15,7 @@ function CoursePage() {
   const { id } = useQuery();
   const courses = store.listCourses();
   const course = courses.find((c) => c.id === id);
-  if (!course) return <main className="pt-7"><p className="text-[15px] text-ink-2">Course not found.</p></main>;
+  if (!course) return <main className="pt-10"><p className="text-[15px] text-ink-2">Course not found.</p></main>;
 
   const assessments = (store.listAssessments()).filter((a) => a.courseId === id);
   const items = assessments.map((a) => ({ weight: a.weight, score: a.score, max: a.max }));
@@ -24,7 +24,7 @@ function CoursePage() {
   const best = target ? target.earned + target.remainingWeight : 0;
 
   return (
-    <main className="pt-7">
+    <main className="pt-10">
       <Link href="/grades" className="text-[14px] text-ink-3">
         Grades
       </Link>

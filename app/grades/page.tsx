@@ -2,9 +2,10 @@
 
 import { useData } from "@/components/providers";
 import Link from "next/link";
-import { Plus } from "lucide-react";
-import { addCourse } from "@/lib/actions";
+import { Plus, Trash2 } from "lucide-react";
+import { addCourse, removeCourse } from "@/lib/actions";
 import CgpaForm from "@/components/cgpa-form";
+import ConfirmSubmit from "@/components/confirm-submit";
 import { formatGpa, standing } from "@/lib/cgpa";
 import { formatPercent, targetScore, weightedAverage } from "@/lib/calc";
 import { store } from "@/lib/store";
@@ -21,7 +22,7 @@ export default function Grades() {
   const st = standing(semesters, target);
 
   return (
-    <main className="pt-7">
+    <main className="pt-10">
       <h1 className="page-title">Grades</h1>
 
       <section className="mt-6" aria-labelledby="cgpa">
@@ -96,8 +97,8 @@ export default function Grades() {
               const goal = course.target === null ? null : targetScore(items, course.target);
 
               return (
-                <li key={course.id} className="border-b border-rule">
-                  <Link href={`/grades/course?id=${course.id}`} className="press block py-4">
+                <li key={course.id} className="flex items-center gap-1 border-b border-rule">
+                  <Link href={`/grades/course?id=${course.id}`} className="press min-w-0 flex-1 block py-4">
                     <div className="flex items-baseline justify-between gap-4">
                       <p className="min-w-0 truncate text-[16px]">{course.name}</p>
                       <span className="tabular shrink-0 text-[16px]">{avg === null ? "—" : formatPercent(avg)}</span>
@@ -110,6 +111,16 @@ export default function Grades() {
                       {goal?.status === "secured" && " · target secured"}
                     </p>
                   </Link>
+                  <form action={removeCourse}>
+                    <input type="hidden" name="id" value={course.id} />
+                    <ConfirmSubmit
+                      label={`Delete ${course.name}`}
+                      message={`Delete "${course.name}" and all its assessments?`}
+                      className="press grid size-10 shrink-0 place-items-center text-ink-3 hover:text-accent"
+                    >
+                      <Trash2 size={15} strokeWidth={1.6} aria-hidden />
+                    </ConfirmSubmit>
+                  </form>
                 </li>
               );
             })}

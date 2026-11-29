@@ -17,13 +17,13 @@ function SubjectPage() {
   useData();
   const { code } = useQuery();
   const subject = getSubject(store.listSubjects(), code ?? "");
-  if (!subject) return <main className="pt-7"><p className="text-[15px] text-ink-2">Subject not found.</p></main>;
+  if (!subject) return <main className="pt-10"><p className="text-[15px] text-ink-2">Subject not found.</p></main>;
 
   const done = store.doneSections();
   const cov = coverage(subject, done);
 
   return (
-    <main className="pt-7">
+    <main className="pt-10">
       <div className="flex items-center justify-between">
         <Link href="/study" className="text-[14px] text-ink-3">
           Study

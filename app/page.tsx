@@ -7,6 +7,7 @@ import { toggleTask } from "@/lib/actions";
 import Heatmap from "@/components/heatmap";
 import { ceiling, formatGpa, standing } from "@/lib/cgpa";
 import { addDays, daysUntil, greeting, ROMAN, studyDay } from "@/lib/day";
+import { tap } from "@/lib/haptics";
 import { logCounts, store, type Project } from "@/lib/store";
 
 const HORIZON_DAYS = 10;
@@ -92,13 +93,14 @@ export default function Today() {
   const studying = [...selfCourses].sort((a, b) => Number(a.done >= a.units) - Number(b.done >= b.units)).slice(0, 3);
 
   return (
-    <main className="pt-7">
+    <main className="pt-10">
       <div className="flex items-start justify-between gap-4">
         <p className="mt-2.5 eyebrow">{longDate(today)}</p>
         <Link
           href="/settings"
           aria-label="Settings"
-          className="press -mr-2 grid size-12 place-items-center rounded-full border border-rule bg-ash text-ink-2 hover:border-accent hover:text-accent"
+          onClick={() => tap()}
+          className="spin-hover press -mr-2 grid size-12 place-items-center rounded-full border border-rule bg-ash text-ink-2 hover:border-accent hover:text-accent"
         >
           <Settings size={22} strokeWidth={1.7} aria-hidden />
         </Link>
@@ -172,7 +174,7 @@ export default function Today() {
           </Link>
         </div>
 
-        <div className="tile mt-2.5 px-4">
+        <div className="tile tile-accent mt-2.5 px-4">
           {shown.length === 0 ? (
             <p className="py-4 text-[15px] text-ink-2">Nothing due.</p>
           ) : (

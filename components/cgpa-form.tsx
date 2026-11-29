@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { saveSemesters } from "@/lib/actions";
 import { ceiling, formatGpa, standing, type Semester } from "@/lib/cgpa";
 import { ROMAN } from "@/lib/day";
@@ -18,6 +18,10 @@ export default function CgpaForm({
 }) {
   const [rows, setRows] = useState(semesters);
   const [target, setTarget] = useState(savedTarget === null ? "" : String(savedTarget));
+
+  // Keeps the form in step with Firestore after a save or a change on another device.
+  useEffect(() => setRows(semesters), [semesters]);
+  useEffect(() => setTarget(savedTarget === null ? "" : String(savedTarget)), [savedTarget]);
 
   const targetNum = target.trim() === "" ? null : Number(target);
   const st = standing(rows, targetNum !== null && Number.isFinite(targetNum) ? targetNum : null);

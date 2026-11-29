@@ -63,7 +63,7 @@ export default function Papers() {
   }
 
   return (
-    <main className="pt-7">
+    <main className="pt-10">
       <Link href="/library" className="text-[14px] text-ink-3">
         Library
       </Link>
@@ -82,7 +82,7 @@ export default function Papers() {
           {papers.map((paper) => {
             const state = states[paper.id] ?? EMPTY_PAPER_STATE;
             return (
-              <li key={paper.id} className="tile p-4">
+              <li key={paper.id} className="tile tile-steel p-4">
                 <p className="eyebrow">
                   {paper.source} · {Number(paper.score ?? 0).toFixed(0)}
                 </p>

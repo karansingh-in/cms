@@ -43,7 +43,7 @@ export default function Log() {
   }
 
   return (
-    <main className="pt-7">
+    <main className="pt-10">
       <div className="flex items-baseline justify-between">
         <h1 className="page-title">Log</h1>
         <div className="flex gap-4">

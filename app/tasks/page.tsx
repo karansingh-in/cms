@@ -13,7 +13,7 @@ export default function Tasks() {
   const done = tasks.filter((t) => t.done);
 
   return (
-    <main className="pt-7">
+    <main className="pt-10">
       <h1 className="page-title">Tasks</h1>
       <p className="mt-2 text-[14px] text-ink-2">{open.length === 0 ? "Clear." : `${open.length} open.`}</p>
 

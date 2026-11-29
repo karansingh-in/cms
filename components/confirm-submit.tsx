@@ -1,5 +1,7 @@
 "use client";
 
+import { tap } from "@/lib/haptics";
+
 export default function ConfirmSubmit({
   message,
   label,
@@ -17,6 +19,7 @@ export default function ConfirmSubmit({
       aria-label={label}
       className={className}
       onClick={(event) => {
+        tap("medium");
         if (!window.confirm(message)) event.preventDefault();
       }}
     >

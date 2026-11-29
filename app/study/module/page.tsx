@@ -29,7 +29,7 @@ function ModulePage() {
   useData();
   const { code, m } = useQuery();
   const found = getModule(store.listSubjects(), code ?? "", Number(m));
-  if (!found) return <main className="pt-7"><p className="text-[14px] text-ink-2">Module not found.</p></main>;
+  if (!found) return <main className="pt-7"><p className="text-[15px] text-ink-2">Module not found.</p></main>;
 
   const { subject, module } = found;
   const triage = buildTriage(module.sections);
@@ -45,26 +45,26 @@ function ModulePage() {
 
   return (
     <main className="pt-7">
-      <Link href={`/study/subject?code=${subject.code}`} className="text-[13px] text-ink-3">
+      <Link href={`/study/subject?code=${subject.code}`} className="text-[14px] text-ink-3">
         {subject.name}
       </Link>
 
-      <h1 className="mt-4 font-display text-[32px] leading-[1.1] tracking-[-0.02em]">
+      <h1 className="mt-4 page-title">
         <span className="tabular mr-2 text-ink-3">{module.no}</span>
         {module.title}
       </h1>
-      <p className="tabular mt-2 text-[13px] text-ink-3">
+      <p className="tabular mt-2 text-[14px] text-ink-3">
         {days} days to the paper · {formatDuration(triage.totalMinutes)} · {Math.round(share * 100)}% covered
       </p>
 
-      <p className="mt-6 font-display text-[21px] leading-[1.4] tracking-[-0.01em]">{triage.verdict}</p>
+      <p className="mt-6 section-title">{triage.verdict}</p>
 
       <div className="mt-5 flex h-1.5 overflow-hidden rounded-full bg-rule" aria-hidden>
         {triage.rows.map((r) => (
           <div key={r.id} className={FILL[r.priority]} style={{ width: `${(r.minutes / triage.totalMinutes) * 100}%` }} />
         ))}
       </div>
-      <p className="mt-2 text-[11px] text-ink-3">How the study time splits across sections</p>
+      <p className="mt-2 text-[12px] text-ink-3">How the study time splits across sections</p>
 
       <ol className="mt-8">
         {triage.rows.map((r, i) => {
@@ -72,12 +72,12 @@ function ModulePage() {
           return (
             <li key={r.id} className={`border-b border-rule border-l-2 py-4 pl-4 ${SPINE[r.priority]}`}>
               <div className="flex items-baseline justify-between gap-3">
-                <p className={`min-w-0 text-[15px] ${isDone ? "text-ink-3" : ""}`}>
+                <p className={`min-w-0 text-[16px] ${isDone ? "text-ink-3" : ""}`}>
                   <span className="tabular mr-2 text-ink-3">{i + 1}</span>
                   {r.title}
                 </p>
                 <div className="flex shrink-0 items-center gap-2">
-                  <span className="tabular text-[13px] text-ink-3">{r.minutes}m</span>
+                  <span className="tabular text-[14px] text-ink-3">{r.minutes}m</span>
                   <form action={toggleSection}>
                     <input type="hidden" name="key" value={sectionKey(subject.code, r.id)} />
                     <input type="hidden" name="done" value={isDone ? "0" : "1"} />
@@ -102,8 +102,8 @@ function ModulePage() {
                   </form>
                 </div>
               </div>
-              {r.note && <p className="mt-0.5 text-[12px] text-ink-2">{r.note}</p>}
-              <p className="tabular mt-1.5 text-[11px] text-ink-3">
+              {r.note && <p className="mt-0.5 text-[13px] text-ink-2">{r.note}</p>}
+              <p className="tabular mt-1.5 text-[12px] text-ink-3">
                 {r.papers} of 10 papers · {Math.round(r.share * 100)}% of the paper
               </p>
             </li>
@@ -113,18 +113,18 @@ function ModulePage() {
 
       {skip.length > 0 && (
         <section className="mt-8 tile p-4" aria-labelledby="skip">
-          <h2 id="skip" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+          <h2 id="skip" className="eyebrow">
             Do not study these
           </h2>
           <ul className="mt-2 space-y-1">
             {skip.map((r) => (
-              <li key={r.id} className="flex items-baseline justify-between gap-3 text-[13px] text-ink-2">
+              <li key={r.id} className="flex items-baseline justify-between gap-3 text-[14px] text-ink-2">
                 <span className="min-w-0">{r.title}</span>
                 <span className="tabular shrink-0 text-ink-3">{r.minutes}m</span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[12px] text-ink-3">
+          <p className="mt-3 text-[13px] text-ink-3">
             Saves {formatDuration(skip.reduce((s, r) => s + r.minutes, 0))} and risks at most{" "}
             {Math.round(skip.reduce((s, r) => s + r.expectedMarks, 0))} marks.
           </p>
@@ -133,13 +133,13 @@ function ModulePage() {
 
       <div className="mt-8">
         {running ? (
-          <Link href="/study" className="press block rounded-[10px] border border-rule py-3 text-center text-[14px]">
+          <Link href="/study" className="press block rounded-[10px] border border-rule py-3 text-center text-[15px]">
             A session is running
           </Link>
         ) : (
           <form action={startSession}>
             <input type="hidden" name="subject" value={subject.code} />
-            <button className="press w-full rounded-[10px] bg-ink py-3.5 text-[14px] font-medium text-paper">
+            <button className="press w-full rounded-[10px] bg-ink py-3.5 text-[15px] font-medium text-paper">
               Start on {top.title}
             </button>
           </form>

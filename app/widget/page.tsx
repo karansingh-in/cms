@@ -31,60 +31,60 @@ export default function Widget() {
 
   return (
     <main className="pt-7">
-      <Link href="/settings" className="text-[13px] text-ink-3">
+      <Link href="/settings" className="text-[14px] text-ink-3">
         Settings
       </Link>
-      <h1 className="mt-4 font-display text-[32px] leading-[1.05] tracking-[-0.02em]">Widgets</h1>
-      <p className="mt-2 max-w-[46ch] text-[13px] leading-relaxed text-ink-2">
+      <h1 className="mt-4 page-title">Widgets</h1>
+      <p className="mt-2 max-w-[46ch] text-[14px] leading-relaxed text-ink-2">
         Add either from the Android home screen. Long press, Widgets, Synesis.
       </p>
 
       <div className="mt-8 space-y-5">
         <section aria-labelledby="due-widget">
-          <h2 id="due-widget" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+          <h2 id="due-widget" className="eyebrow">
             Due
           </h2>
           <div className="mt-2 flex h-[170px] w-[300px] max-w-full flex-col rounded-[20px] bg-ash p-4 ring-1 ring-ink/10">
             <div className="flex items-center gap-2">
               <Mark size={20} />
-              <span className="text-[12px]">Upcoming</span>
+              <span className="text-[13px]">Upcoming</span>
             </div>
             <ul className="mt-3 flex-1 space-y-2">
               {due.map((d) => (
-                <li key={d.title} className="flex items-baseline justify-between gap-3 text-[13px]">
+                <li key={d.title} className="flex items-baseline justify-between gap-3 text-[14px]">
                   <span className="min-w-0 truncate">{d.title}</span>
-                  <span className="tabular shrink-0 text-[11px] text-ink-3">{status(d.day)}</span>
+                  <span className="tabular shrink-0 text-[12px] text-ink-3">{status(d.day)}</span>
                 </li>
               ))}
-              {due.length === 0 && <li className="text-[13px] text-ink-3">Nothing due.</li>}
+              {due.length === 0 && <li className="text-[14px] text-ink-3">Nothing due.</li>}
             </ul>
           </div>
         </section>
 
         <section aria-labelledby="course-widget">
-          <h2 id="course-widget" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+          <h2 id="course-widget" className="eyebrow">
             Self-study
           </h2>
           <div className="mt-2 flex h-[170px] w-[300px] max-w-full flex-col rounded-[20px] bg-ash p-4 ring-1 ring-ink/10">
             <div className="flex items-center gap-2">
               <Mark size={20} />
-              <span className="text-[12px]">Current course</span>
+              <span className="text-[13px]">Current course</span>
             </div>
             {course ? (
               <>
-                <p className="mt-4 truncate font-display text-[21px] leading-tight">{course.title}</p>
-                <p className="mt-1 truncate text-[11px] text-ink-3">{course.source}</p>
+                <p className="mt-4 truncate section-title">{course.title}</p>
+                <p className="mt-1 truncate text-[12px] text-ink-3">{course.source}</p>
                 <div className="mt-auto">
                   <div className="h-[3px] overflow-hidden rounded-full bg-rule">
                     <div className="h-full bg-accent" style={{ width: `${pct}%` }} />
                   </div>
-                  <p className="tabular mt-1.5 text-[11px] text-ink-3">
+                  <p className="tabular mt-1.5 text-[12px] text-ink-3">
                     {course.done}/{course.units} · {pct}%
                   </p>
                 </div>
               </>
             ) : (
-              <p className="mt-4 text-[13px] text-ink-3">No active course.</p>
+              <p className="mt-4 text-[14px] text-ink-3">No active course.</p>
             )}
           </div>
         </section>

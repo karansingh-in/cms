@@ -64,44 +64,44 @@ export default function Papers() {
 
   return (
     <main className="pt-7">
-      <Link href="/library" className="text-[13px] text-ink-3">
+      <Link href="/library" className="text-[14px] text-ink-3">
         Library
       </Link>
-      <h1 className="mt-4 font-display text-[34px] leading-[1.05] tracking-[-0.02em]">Papers</h1>
-      <p className="mt-2 text-[13px] text-ink-2">Five picks from yesterday&apos;s arXiv feeds.</p>
+      <h1 className="mt-4 page-title">Papers</h1>
+      <p className="mt-2 text-[14px] text-ink-2">Five picks from yesterday&apos;s arXiv feeds.</p>
 
-      {offline && <p className="mt-4 text-[12px] text-clay">Offline · showing saved picks.</p>}
-      {error && <p className="mt-4 text-[13px] text-accent">{error}</p>}
+      {offline && <p className="mt-4 text-[13px] text-clay">Offline · showing saved picks.</p>}
+      {error && <p className="mt-4 text-[14px] text-accent">{error}</p>}
 
       {loading ? (
-        <p className="mt-8 text-[13px] text-ink-3">Loading…</p>
+        <p className="mt-8 text-[14px] text-ink-3">Loading…</p>
       ) : papers.length === 0 ? (
-        <p className="mt-8 text-[14px] text-ink-2">Nothing picked today. The feed runs at 00:30 UTC.</p>
+        <p className="mt-8 text-[15px] text-ink-2">Nothing picked today. The feed runs at 00:30 UTC.</p>
       ) : (
         <ul className="mt-7 space-y-3">
           {papers.map((paper) => {
             const state = states[paper.id] ?? EMPTY_PAPER_STATE;
             return (
               <li key={paper.id} className="tile p-4">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+                <p className="eyebrow">
                   {paper.source} · {Number(paper.score ?? 0).toFixed(0)}
                 </p>
-                <p className="mt-2 font-display text-[20px] leading-[1.2]">{paper.title}</p>
-                <p className="mt-1 truncate text-[12px] text-ink-3">{paper.authors.join(", ")}</p>
-                <p className="mt-3 text-[13px] leading-relaxed text-ink-2">{paper.whyRead}</p>
+                <p className="mt-2 section-title">{paper.title}</p>
+                <p className="mt-1 truncate text-[13px] text-ink-3">{paper.authors.join(", ")}</p>
+                <p className="mt-3 text-[14px] leading-relaxed text-ink-2">{paper.whyRead}</p>
 
                 <details className="mt-3">
-                  <summary className="press cursor-pointer list-none text-[12px] text-ink-3 underline decoration-rule underline-offset-4">
+                  <summary className="press cursor-pointer list-none text-[13px] text-ink-3 underline decoration-rule underline-offset-4">
                     Abstract
                   </summary>
-                  <p className="mt-2 text-[13px] leading-relaxed text-ink-2">{paper.abstract}</p>
+                  <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{paper.abstract}</p>
                 </details>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => update(paper.id, { status: state.status === "read" ? "unread" : "read", readAt: new Date().toISOString() })}
                     aria-pressed={state.status === "read"}
-                    className={`press rounded-[8px] border px-3 py-1.5 text-[12px] ${
+                    className={`press rounded-[8px] border px-3 py-1.5 text-[13px] ${
                       state.status === "read" ? "border-accent bg-accent text-paper" : "border-rule text-ink-2"
                     }`}
                   >
@@ -110,7 +110,7 @@ export default function Papers() {
                   <button
                     onClick={() => update(paper.id, { status: state.status === "saved" ? "unread" : "saved" })}
                     aria-pressed={state.status === "saved"}
-                    className={`press rounded-[8px] border px-3 py-1.5 text-[12px] ${
+                    className={`press rounded-[8px] border px-3 py-1.5 text-[13px] ${
                       state.status === "saved" ? "border-accent bg-accent text-paper" : "border-rule text-ink-2"
                     }`}
                   >
@@ -138,7 +138,7 @@ export default function Papers() {
                   </button>
                   <button
                     onClick={() => openPaper(paper.id, paper.pdfUrl)}
-                    className="press ml-auto text-[12px] text-ink-3 underline decoration-rule underline-offset-4"
+                    className="press ml-auto text-[13px] text-ink-3 underline decoration-rule underline-offset-4"
                   >
                     PDF
                   </button>

@@ -39,15 +39,15 @@ export default function ReminderToggle() {
   return (
     <div className="flex items-center justify-between border-b border-rule py-3.5">
       <div>
-        <p className="text-[14px]">Reminders</p>
-        <p className="mt-0.5 text-[11px] text-ink-3">01:00 daily · Sunday 19:00</p>
+        <p className="text-[15px]">Reminders</p>
+        <p className="mt-0.5 text-[12px] text-ink-3">01:00 daily · Sunday 19:00</p>
       </div>
 
       <button
         onClick={toggle}
         disabled={busy || !isNative() || state === "unknown"}
         aria-pressed={state === "on"}
-        className={`press rounded-full border px-3.5 py-1.5 text-[12px] disabled:opacity-50 ${
+        className={`press rounded-full border px-3.5 py-1.5 text-[13px] disabled:opacity-50 ${
           state === "on" ? "border-accent/60 bg-accent/15 text-accent" : "border-rule text-ink-2"
         }`}
       >

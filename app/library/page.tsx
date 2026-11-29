@@ -20,20 +20,20 @@ export default function Library() {
 
   return (
     <main className="pt-7">
-      <h1 className="font-display text-[34px] leading-[1.05] tracking-[-0.02em]">Library</h1>
+      <h1 className="page-title">Library</h1>
 
       <Link href="/papers" className="press mt-6 flex items-center gap-4 border-y border-rule py-3.5">
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-ink-3">Paper feed</p>
-          <p className="mt-1 text-[15px]">Today&apos;s picks</p>
+          <p className="eyebrow">Paper feed</p>
+          <p className="mt-1 text-[16px]">Today&apos;s picks</p>
         </div>
         <ArrowUpRight size={17} strokeWidth={1.5} className="shrink-0 text-ink-3" aria-hidden />
       </Link>
 
       <Link href="/log" className="press flex items-center gap-4 border-b border-rule py-3.5">
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-ink-3">Log</p>
-          <p className="mt-1 text-[15px]">
+          <p className="eyebrow">Log</p>
+          <p className="mt-1 text-[16px]">
             {logs.length} {logs.length === 1 ? "entry" : "entries"}
           </p>
         </div>
@@ -41,7 +41,7 @@ export default function Library() {
       </Link>
 
       <section className="mt-9" aria-labelledby="projects">
-        <h2 id="projects" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <h2 id="projects" className="eyebrow">
           Projects
         </h2>
 
@@ -52,8 +52,8 @@ export default function Library() {
               return (
                 <li key={p.id} className="flex items-start gap-3 border-b border-rule py-4">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[15px]">{p.name}</p>
-                    <p className="mt-0.5 text-[11px] text-ink-3">
+                    <p className="truncate text-[16px]">{p.name}</p>
+                    <p className="mt-0.5 text-[12px] text-ink-3">
                       {STATUS[p.status]}
                       {p.note && ` · ${p.note}`}
                       {p.link && (
@@ -71,7 +71,7 @@ export default function Library() {
                     <form action={setProjectStatus}>
                       <input type="hidden" name="id" value={p.id} />
                       <input type="hidden" name="status" value={next.to} />
-                      <button className="press rounded-full border border-rule px-3 py-1.5 text-[12px] text-ink-2">
+                      <button className="press rounded-full border border-rule px-3 py-1.5 text-[13px] text-ink-2">
                         {next.label}
                       </button>
                     </form>
@@ -90,7 +90,7 @@ export default function Library() {
         )}
 
         <details className="tile mt-3">
-          <summary className="press flex cursor-pointer list-none items-center gap-2 px-4 py-3.5 text-[14px] font-medium">
+          <summary className="press flex cursor-pointer list-none items-center gap-2 px-4 py-3.5 text-[15px] font-medium">
             <Plus size={16} strokeWidth={1.8} aria-hidden />
             Add project
           </summary>
@@ -100,19 +100,19 @@ export default function Library() {
               required
               placeholder="Project name"
               aria-label="Project name"
-              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
             />
             <div className="grid grid-cols-[1fr_120px] gap-2">
               <input
                 name="note"
                 placeholder="One line"
                 aria-label="Note"
-                className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+                className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
               />
               <select
                 name="status"
                 aria-label="Status"
-                className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+                className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
               >
                 <option value="idea">Idea</option>
                 <option value="building">Building</option>
@@ -124,15 +124,15 @@ export default function Library() {
               type="url"
               placeholder="Link (optional)"
               aria-label="Link"
-              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
             />
-            <button className="press w-full rounded-[10px] bg-ink py-3 text-[14px] font-medium text-paper">Add</button>
+            <button className="press w-full rounded-[10px] bg-ink py-3 text-[15px] font-medium text-paper">Add</button>
           </form>
         </details>
       </section>
 
       <section className="mt-10" aria-labelledby="links">
-        <h2 id="links" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <h2 id="links" className="eyebrow">
           Links
         </h2>
 
@@ -141,8 +141,8 @@ export default function Library() {
             {links.map((l) => (
               <li key={l.id} className="flex items-center gap-3 border-b border-rule py-3.5">
                 <a href={l.url} className="press min-w-0 flex-1" rel="noreferrer noopener">
-                  <span className="block truncate text-[15px]">{l.title}</span>
-                  <span className="mt-0.5 block truncate text-[11px] text-ink-3">
+                  <span className="block truncate text-[16px]">{l.title}</span>
+                  <span className="mt-0.5 block truncate text-[12px] text-ink-3">
                     {l.tag ? `${l.tag} · ` : ""}
                     {l.url.replace(/^https?:\/\//, "")}
                   </span>
@@ -159,7 +159,7 @@ export default function Library() {
         )}
 
         <details className="tile mt-3">
-          <summary className="press flex cursor-pointer list-none items-center gap-2 px-4 py-3.5 text-[14px] font-medium">
+          <summary className="press flex cursor-pointer list-none items-center gap-2 px-4 py-3.5 text-[15px] font-medium">
             <Plus size={16} strokeWidth={1.8} aria-hidden />
             Add link
           </summary>
@@ -169,7 +169,7 @@ export default function Library() {
               required
               placeholder="Title"
               aria-label="Title"
-              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
             />
             <div className="grid grid-cols-[1fr_110px] gap-2">
               <input
@@ -178,16 +178,16 @@ export default function Library() {
                 required
                 placeholder="https://"
                 aria-label="URL"
-                className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+                className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
               />
               <input
                 name="tag"
                 placeholder="Tag"
                 aria-label="Tag"
-                className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+                className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
               />
             </div>
-            <button className="press w-full rounded-[10px] bg-ink py-3 text-[14px] font-medium text-paper">Add</button>
+            <button className="press w-full rounded-[10px] bg-ink py-3 text-[15px] font-medium text-paper">Add</button>
           </form>
         </details>
       </section>

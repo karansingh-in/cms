@@ -41,7 +41,7 @@ export default function TabBar() {
         aria-label="Sections"
         className="fixed bottom-0 left-1/2 z-50 w-full max-w-[520px] -translate-x-1/2 border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="mx-auto grid h-[58px] w-full max-w-[520px] grid-cols-5 items-center px-2">
+        <div className="mx-auto grid h-[66px] w-full max-w-[520px] grid-cols-5 items-center px-2">
           {tabs.slice(0, 2).map((tab) => (
             <Tab key={tab.href} {...tab} active={isActive(tab.href)} />
           ))}
@@ -50,9 +50,9 @@ export default function TabBar() {
             <button
               onClick={() => dialog.current?.showModal()}
               aria-label="Quick capture"
-              className="press -translate-y-4 grid size-[52px] place-items-center rounded-[17px] bg-accent text-paper shadow-[0_10px_24px_-8px_rgba(0,0,0,0.55)] ring-4 ring-paper"
+              className="press -translate-y-5 grid size-[56px] place-items-center rounded-[18px] bg-accent text-paper shadow-[0_10px_24px_-8px_rgba(0,0,0,0.55)] ring-4 ring-paper"
             >
-              <Plus size={25} strokeWidth={2.1} aria-hidden />
+              <Plus size={28} strokeWidth={2.1} aria-hidden />
             </button>
           </div>
 
@@ -80,7 +80,7 @@ export default function TabBar() {
               type="button"
               onClick={() => setMode(m)}
               aria-pressed={mode === m}
-              className={`press rounded-[7px] py-2 text-[13px] font-medium ${
+              className={`press rounded-[7px] py-2 text-[14px] font-medium ${
                 mode === m ? "bg-accent text-paper" : "text-ink-2"
               }`}
             >
@@ -127,7 +127,7 @@ export default function TabBar() {
                     if (date.current) date.current.value = chip.value;
                   }}
                   aria-pressed={due === chip.value}
-                  className={`press rounded-[8px] border px-3 py-1.5 text-[13px] ${
+                  className={`press rounded-[8px] border px-3 py-1.5 text-[14px] ${
                     due === chip.value ? "border-accent bg-accent text-paper" : "border-rule text-ink-2"
                   }`}
                 >
@@ -141,7 +141,7 @@ export default function TabBar() {
                 aria-label="Due date"
                 defaultValue={today}
                 onChange={(e) => setDue(e.target.value)}
-                className="tabular min-w-0 flex-1 rounded-[8px] border border-rule bg-ash px-3 py-1.5 text-[13px]"
+                className="tabular min-w-0 flex-1 rounded-[8px] border border-rule bg-ash px-3 py-1.5 text-[14px]"
               />
             </div>
 
@@ -149,7 +149,7 @@ export default function TabBar() {
               <select
                 name="course"
                 aria-label="Course"
-                className="min-w-0 flex-1 rounded-[10px] border border-rule bg-ash px-3 py-3 text-[14px]"
+                className="min-w-0 flex-1 rounded-[10px] border border-rule bg-ash px-3 py-3 text-[15px]"
               >
                 <option value="">Personal</option>
                 {courses.map((c) => (
@@ -160,7 +160,7 @@ export default function TabBar() {
               </select>
               <button
                 disabled={pending}
-                className="press rounded-[10px] bg-accent px-5 py-3 text-[14px] font-medium text-paper disabled:opacity-50"
+                className="press rounded-[10px] bg-accent px-5 py-3 text-[15px] font-medium text-paper disabled:opacity-50"
               >
                 Add
               </button>
@@ -192,14 +192,14 @@ export default function TabBar() {
                 placeholder="Category"
                 aria-label="Category"
                 list="capture-categories"
-                className="min-w-0 flex-1 rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[14px]"
+                className="min-w-0 flex-1 rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[15px]"
               />
               <input
                 name="day"
                 type="date"
                 defaultValue={today}
                 aria-label="Day"
-                className="tabular rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[14px]"
+                className="tabular rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[15px]"
               />
             </div>
             <input
@@ -207,7 +207,7 @@ export default function TabBar() {
               type="url"
               placeholder="Link (optional)"
               aria-label="Link"
-              className="w-full rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[14px]"
+              className="w-full rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[15px]"
             />
             <datalist id="capture-categories">
               {["Course", "Self-study", "Project", "Reading", "Practice", "Talk"].map((c) => (
@@ -216,7 +216,7 @@ export default function TabBar() {
             </datalist>
             <button
               disabled={pending}
-              className="press w-full rounded-[10px] bg-accent py-3 text-[14px] font-medium text-paper disabled:opacity-50"
+              className="press w-full rounded-[10px] bg-accent py-3 text-[15px] font-medium text-paper disabled:opacity-50"
             >
               Log it
             </button>
@@ -241,12 +241,12 @@ function Tab({
   return (
     <Link href={href} aria-current={active ? "page" : undefined} className="flex justify-center">
       <span
-        className={`press flex h-[50px] w-[64px] flex-col items-center justify-center gap-1 ${
+        className={`press flex h-[56px] w-[68px] flex-col items-center justify-center gap-1 ${
           active ? "text-accent" : "text-ink-3"
         }`}
       >
-        <Icon size={19} strokeWidth={active ? 2 : 1.6} aria-hidden />
-        <span className="text-[10px] leading-none">{label}</span>
+        <Icon size={21} strokeWidth={active ? 2 : 1.6} aria-hidden />
+        <span className="text-[11px] leading-none">{label}</span>
       </span>
     </Link>
   );

@@ -3,7 +3,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /synesis/{doc} {
       allow read, write: if request.auth != null
-                         && request.auth.uid == 'nHViTRPt8Gf2EZvedB1OAw8T0wB2';
+                         && request.auth.uid in ['nHViTRPt8Gf2EZvedB1OAw8T0wB2', 'ur1EjP5BwRbQFDui9cx4vMKN5DO2'];
     }
 
     // The pipeline is the only writer. The app reads today's digest.

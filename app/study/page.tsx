@@ -31,22 +31,22 @@ export default function Study() {
   return (
     <main className="pt-7">
       <div className="flex items-start justify-between gap-4">
-        <h1 className="font-display text-[34px] leading-[1.05] tracking-[-0.02em]">Study</h1>
+        <h1 className="page-title">Study</h1>
         <SubjectSheet />
       </div>
 
       <section className="mt-7" aria-labelledby="timer">
         <div className="flex items-baseline justify-between">
-          <h2 id="timer" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+          <h2 id="timer" className="eyebrow">
             {running ? "Running" : "Timer"}
           </h2>
-          <span className="tabular text-[12px] text-ink-3">{formatDuration(minutes)} today</span>
+          <span className="tabular text-[13px] text-ink-3">{formatDuration(minutes)} today</span>
         </div>
 
         {running ? (
           <div className="tile mt-2 p-4">
             <div className="flex items-center justify-between gap-3">
-              <p className="min-w-0 truncate text-[13px] text-ink-2">
+              <p className="min-w-0 truncate text-[14px] text-ink-2">
                 {subjects.find((s) => s.code === running.subject)?.name ?? "Unassigned"}
               </p>
               <span className="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
@@ -55,7 +55,7 @@ export default function Study() {
               <RunningClock startedAt={running.startedAt} initialNow={Date.now()} />
             </div>
             <form action={stopSession} className="mt-3">
-              <button className="press w-full rounded-[10px] border border-ink py-2.5 text-[14px] font-medium">Stop</button>
+              <button className="press w-full rounded-[10px] border border-ink py-2.5 text-[15px] font-medium">Stop</button>
             </form>
           </div>
         ) : (
@@ -67,7 +67,7 @@ export default function Study() {
               id="subject"
               name="subject"
               defaultValue={fallback}
-              className="min-w-0 flex-1 rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[14px]"
+              className="min-w-0 flex-1 rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[15px]"
             >
               {subjects.map((s) => (
                 <option key={s.id} value={s.code}>
@@ -76,17 +76,17 @@ export default function Study() {
               ))}
               <option value="">Unassigned</option>
             </select>
-            <button className="press rounded-[10px] bg-ink px-5 py-2.5 text-[14px] font-medium text-paper">Start</button>
+            <button className="press rounded-[10px] bg-ink px-5 py-2.5 text-[15px] font-medium text-paper">Start</button>
           </form>
         )}
       </section>
 
       <section className="mt-8" aria-labelledby="self">
         <div className="flex items-baseline justify-between">
-          <h2 id="self" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+          <h2 id="self" className="eyebrow">
             Self-study
           </h2>
-          <span className="flex items-baseline gap-3 text-[11px] text-ink-3">
+          <span className="flex items-baseline gap-3 text-[12px] text-ink-3">
             <ExportButton />
             <PrintButton>PDF</PrintButton>
           </span>
@@ -98,8 +98,8 @@ export default function Study() {
               <li key={c.id} className="tile p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate text-[15px]">{c.title}</p>
-                    <p className="mt-0.5 truncate text-[11px] text-ink-3">
+                    <p className="truncate text-[16px]">{c.title}</p>
+                    <p className="mt-0.5 truncate text-[12px] text-ink-3">
                       {c.code} · {c.source}
                       {c.link && (
                         <>
@@ -155,7 +155,7 @@ export default function Study() {
                       style={{ width: `${Math.round((c.done / c.units) * 100)}%` }}
                     />
                   </span>
-                  <span className="tabular shrink-0 text-[11px] text-ink-3">
+                  <span className="tabular shrink-0 text-[12px] text-ink-3">
                     {c.done}/{c.units}
                   </span>
                 </div>
@@ -165,7 +165,7 @@ export default function Study() {
         )}
 
         <details className="tile mt-3">
-          <summary className="press flex cursor-pointer list-none items-center gap-2 px-4 py-3.5 text-[14px] font-medium">
+          <summary className="press flex cursor-pointer list-none items-center gap-2 px-4 py-3.5 text-[15px] font-medium">
             <Plus size={16} strokeWidth={1.8} aria-hidden />
             Add course
           </summary>
@@ -175,14 +175,14 @@ export default function Study() {
               required
               placeholder="Course title"
               aria-label="Course title"
-              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
             />
             <div className="grid grid-cols-2 gap-2">
               <input
                 name="code"
                 placeholder="CS161"
                 aria-label="Course code"
-                className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+                className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
               />
               <input
                 name="units"
@@ -190,33 +190,33 @@ export default function Study() {
                 min={1}
                 defaultValue={10}
                 aria-label="Units"
-                className="tabular w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+                className="tabular w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
               />
             </div>
             <input
               name="source"
               placeholder="Stanford · lectures"
               aria-label="Source"
-              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
             />
             <input
               name="link"
               type="url"
               placeholder="Link (optional)"
               aria-label="Link"
-              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+              className="w-full rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
             />
-            <button className="press w-full rounded-[10px] bg-ink py-3 text-[14px] font-medium text-paper">Add</button>
+            <button className="press w-full rounded-[10px] bg-ink py-3 text-[15px] font-medium text-paper">Add</button>
           </form>
         </details>
       </section>
 
       <section className="mt-9" aria-labelledby="subjects">
-        <h2 id="subjects" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <h2 id="subjects" className="eyebrow">
           Papers
         </h2>
         {subjects.length === 0 ? (
-          <p className="mt-3 text-[13px] text-ink-2">No subjects yet. Use + above.</p>
+          <p className="mt-3 text-[14px] text-ink-2">No subjects yet. Use + above.</p>
         ) : (
           <ul className="mt-1">
             {subjects.map((s) => {
@@ -225,15 +225,15 @@ export default function Study() {
                 <li key={s.id}>
                   <Link href={`/study/subject?code=${s.code}`} className="press flex items-baseline justify-between gap-4 border-b border-rule py-4">
                     <span className="min-w-0">
-                      <span className="block truncate text-[15px]">{s.name}</span>
-                      <span className="mt-0.5 block truncate text-[11px] text-ink-3">
+                      <span className="block truncate text-[16px]">{s.name}</span>
+                      <span className="mt-0.5 block truncate text-[12px] text-ink-3">
                         {s.code}
                         {s.year && ` · ${s.year}`}
                         {s.sem > 0 && ` · Sem ${ROMAN[s.sem]}`}
                         {` · ${formatDuration(buildTriage(s.modules.flatMap((m) => m.sections)).totalMinutes)}`}
                       </span>
                     </span>
-                    <span className="tabular shrink-0 text-[12px] text-ink-3">{Math.round(cov.share * 100)}%</span>
+                    <span className="tabular shrink-0 text-[13px] text-ink-3">{Math.round(cov.share * 100)}%</span>
                   </Link>
                 </li>
               );

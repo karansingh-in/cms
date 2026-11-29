@@ -37,7 +37,7 @@ export default function ExportButton() {
   }
 
   return (
-    <button onClick={run} className="text-[12px] text-ink-3 underline decoration-rule underline-offset-4 hover:text-ink">
+    <button onClick={run} className="text-[13px] text-ink-3 underline decoration-rule underline-offset-4 hover:text-ink">
       {copied ? "Copied" : "Markdown"}
     </button>
   );

@@ -38,11 +38,11 @@ export default function Login() {
 
   return (
     <main className="flex min-h-dvh flex-col justify-center pb-24">
-      <h1 className="font-display text-[36px] leading-[1.05] tracking-[-0.02em]">Synesis</h1>
-      <p className="mt-2 text-[14px] text-ink-2">Private. One account, one person.</p>
+      <h1 className="screen-title">Synesis</h1>
+      <p className="mt-2 text-[15px] text-ink-2">Private. One account, one person.</p>
 
       <form action={submit} className="mt-8">
-        <label htmlFor="email" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <label htmlFor="email" className="eyebrow">
           Email
         </label>
         <input
@@ -55,7 +55,7 @@ export default function Login() {
           className="mt-2 w-full rounded-[10px] border border-rule bg-paper px-3 py-3 text-[16px]"
         />
 
-        <label htmlFor="password" className="mt-4 block text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <label htmlFor="password" className="mt-4 block eyebrow">
           Password
         </label>
         <input
@@ -67,18 +67,18 @@ export default function Login() {
           className="mt-2 w-full rounded-[10px] border border-rule bg-paper px-3 py-3 text-[16px]"
         />
 
-        {error && <p className="mt-3 text-[13px] text-accent">{error}</p>}
-        {sent && <p className="mt-3 text-[13px] text-ink-2">Reset email sent.</p>}
+        {error && <p className="mt-3 text-[14px] text-accent">{error}</p>}
+        {sent && <p className="mt-3 text-[14px] text-ink-2">Reset email sent.</p>}
 
         <button
           disabled={busy}
-          className="press mt-5 w-full rounded-[10px] bg-ink py-3.5 text-[14px] font-medium text-paper disabled:opacity-50"
+          className="press mt-5 w-full rounded-[10px] bg-ink py-3.5 text-[15px] font-medium text-paper disabled:opacity-50"
         >
           {busy ? "Signing in…" : "Sign in"}
         </button>
       </form>
 
-      <button onClick={reset} className="press mt-4 self-start text-[12px] text-ink-3 underline decoration-rule underline-offset-4">
+      <button onClick={reset} className="press mt-4 self-start text-[13px] text-ink-3 underline decoration-rule underline-offset-4">
         Forgot password?
       </button>
     </main>

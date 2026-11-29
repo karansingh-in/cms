@@ -14,8 +14,8 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, { 
     if (this.state.error) {
       return (
         <main className="pt-7">
-          <h1 className="font-display text-[28px]">Synesis could not start.</h1>
-          <p className="mt-3 text-[13px] text-accent">{this.state.error}</p>
+          <h1 className="page-title">Synesis could not start.</h1>
+          <p className="mt-3 text-[14px] text-accent">{this.state.error}</p>
         </main>
       );
     }

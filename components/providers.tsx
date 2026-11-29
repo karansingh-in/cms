@@ -64,31 +64,41 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!user) return;
     // One listener for the whole database: it is a handful of documents.
-    return onSnapshot(collection(db, "synesis"), (snap) => {
-      let next: State = EMPTY_STATE;
-      let found = false;
-      const nextLogs: LogEntry[] = [];
-      const nextSessions: Session[] = [];
+    return onSnapshot(
+      collection(db, "synesis"),
+      (snap) => {
+        let next: State = EMPTY_STATE;
+        let found = false;
+        const nextLogs: LogEntry[] = [];
+        const nextSessions: Session[] = [];
 
-      snap.forEach((row) => {
-        const data = row.data();
-        if (row.id === "state") {
-          next = { ...EMPTY_STATE, ...(data as Partial<State>) };
-          found = true;
-        } else if (row.id.startsWith("logs-") && Array.isArray(data.entries)) {
-          nextLogs.push(...(data.entries as LogEntry[]));
-        } else if (row.id.startsWith("sessions-") && Array.isArray(data.entries)) {
-          nextSessions.push(...(data.entries as Session[]));
-        }
-      });
+        snap.forEach((row) => {
+          const data = row.data();
+          if (row.id === "state") {
+            next = { ...EMPTY_STATE, ...(data as Partial<State>) };
+            found = true;
+          } else if (row.id.startsWith("logs-") && Array.isArray(data.entries)) {
+            nextLogs.push(...(data.entries as LogEntry[]));
+          } else if (row.id.startsWith("sessions-") && Array.isArray(data.entries)) {
+            nextSessions.push(...(data.entries as Session[]));
+          }
+        });
 
-      nextLogs.sort((a, b) => a.day.localeCompare(b.day));
-      setState(next);
-      setHasState(found);
-      setLogs(nextLogs);
-      setSessions(nextSessions);
-      pushWidget(next, nextLogs);
-    });
+        nextLogs.sort((a, b) => a.day.localeCompare(b.day));
+        setState(next);
+        setHasState(found);
+        setLogs(nextLogs);
+        setSessions(nextSessions);
+        pushWidget(next, nextLogs);
+      },
+      () => {
+        // A denied or failed snapshot must not trap the user on a spinner.
+        setState(EMPTY_STATE);
+        setHasState(false);
+        setLogs([]);
+        setSessions([]);
+      },
+    );
   }, [user]);
 
   // The app may have been closed for a day; refresh the widget the moment it comes back.

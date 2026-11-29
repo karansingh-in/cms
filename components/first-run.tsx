@@ -41,15 +41,15 @@ export default function FirstRun() {
 
   return (
     <main className="flex min-h-dvh flex-col justify-center pb-24">
-      <h1 className="font-display text-[34px] leading-[1.05] tracking-[-0.02em]">Start here.</h1>
-      <p className="mt-3 max-w-[42ch] text-[14px] leading-relaxed text-ink-2">
+      <h1 className="page-title">Start here.</h1>
+      <p className="mt-3 max-w-[42ch] text-[15px] leading-relaxed text-ink-2">
         This account is empty. Bring across what you already had, or begin with the bundled syllabus.
       </p>
 
       <button
         onClick={() => file.current?.click()}
         disabled={busy}
-        className="press mt-8 w-full rounded-[10px] bg-ink py-3.5 text-[14px] font-medium text-paper disabled:opacity-50"
+        className="press mt-8 w-full rounded-[10px] bg-ink py-3.5 text-[15px] font-medium text-paper disabled:opacity-50"
       >
         Import my old data
       </button>
@@ -67,15 +67,15 @@ export default function FirstRun() {
       <button
         onClick={startFresh}
         disabled={busy}
-        className="press mt-2 w-full rounded-[10px] border border-rule py-3.5 text-[14px] text-ink-2 disabled:opacity-50"
+        className="press mt-2 w-full rounded-[10px] border border-rule py-3.5 text-[15px] text-ink-2 disabled:opacity-50"
       >
         Start fresh
       </button>
 
-      <p className="mt-4 text-[12px] leading-relaxed text-ink-3">
+      <p className="mt-4 text-[13px] leading-relaxed text-ink-3">
         The file is your old <span className="tabular">.data/db.json</span>. Importing replaces anything stored here.
       </p>
-      {error && <p className="mt-3 text-[13px] text-accent">{error}</p>}
+      {error && <p className="mt-3 text-[14px] text-accent">{error}</p>}
     </main>
   );
 }

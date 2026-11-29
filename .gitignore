@@ -18,6 +18,7 @@ android/app/.cxx/
 android/local.properties
 android/keystore.properties
 android/app/synesis-release.jks
+android/app/google-services.json
 assets/
 release/
 

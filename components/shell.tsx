@@ -12,13 +12,18 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const isLogin = pathname.replace(/\/$/, "") === "/login";
 
   // The sign-in page is outside the app gate and has no tab bar or first-run.
-  if (isLogin) return <div className="mx-auto w-full max-w-[520px] px-5">{children}</div>;
+  if (isLogin) return <div className="mx-auto w-full max-w-[520px] px-6">{children}</div>;
 
-  if (!hasState) return <FirstRun />;
+  if (!hasState)
+    return (
+      <div className="mx-auto w-full max-w-[520px] px-6">
+        <FirstRun />
+      </div>
+    );
 
   return (
     <>
-      <div className="mx-auto min-h-dvh w-full max-w-[520px] px-5 pb-32">{children}</div>
+      <div className="mx-auto min-h-dvh w-full max-w-[520px] px-6 pb-36">{children}</div>
       <TabBar />
     </>
   );

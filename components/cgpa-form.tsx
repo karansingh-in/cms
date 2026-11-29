@@ -41,7 +41,7 @@ export default function CgpaForm({
   return (
     <form action={saveSemesters} className="mt-4">
       <div className="flex items-center justify-between gap-3">
-        <label htmlFor="cgpa-target" className="text-[12px] text-ink-2">
+        <label htmlFor="cgpa-target" className="text-[13px] text-ink-2">
           Target CGPA
         </label>
         <input
@@ -54,11 +54,11 @@ export default function CgpaForm({
           value={target}
           onChange={(e) => setTarget(e.target.value)}
           placeholder="—"
-          className="tabular w-24 rounded-[9px] border border-rule bg-ash px-3 py-1.5 text-right text-[14px]"
+          className="tabular w-24 rounded-[9px] border border-rule bg-ash px-3 py-1.5 text-right text-[15px]"
         />
       </div>
 
-      <div className="mt-4 grid grid-cols-[52px_1fr_1fr] gap-2 pb-1.5 text-[9px] uppercase tracking-[0.12em] text-ink-3">
+      <div className="mt-4 grid grid-cols-[52px_1fr_1fr] gap-2 pb-1.5 eyebrow">
         <span />
         <span>Credits</span>
         <span>SGPA</span>
@@ -66,7 +66,7 @@ export default function CgpaForm({
 
       {rows.map((s, i) => (
         <div key={s.id} className="grid grid-cols-[52px_1fr_1fr] items-center gap-2 border-t border-rule py-1.5">
-          <span className="text-[13px] text-ink-2">Sem {ROMAN[s.number]}</span>
+          <span className="text-[14px] text-ink-2">Sem {ROMAN[s.number]}</span>
           <input
             name={`credits_${s.number}`}
             type="number"
@@ -78,7 +78,7 @@ export default function CgpaForm({
               const credits = Number(e.target.value);
               setRows((r) => r.map((x, j) => (j === i ? { ...x, credits: Number.isFinite(credits) ? credits : 0 } : x)));
             }}
-            className="tabular w-full rounded-[9px] border border-rule bg-ash px-2.5 py-1.5 text-[14px]"
+            className="tabular w-full rounded-[9px] border border-rule bg-ash px-2.5 py-1.5 text-[15px]"
           />
           <input
             name={`sgpa_${s.number}`}
@@ -95,16 +95,16 @@ export default function CgpaForm({
                 r.map((x, j) => (j === i ? { ...x, sgpa: raw.trim() === "" ? null : Math.min(10, Number(raw)) } : x)),
               );
             }}
-            className="tabular w-full rounded-[9px] border border-rule bg-ash px-2.5 py-1.5 text-[14px]"
+            className="tabular w-full rounded-[9px] border border-rule bg-ash px-2.5 py-1.5 text-[15px]"
           />
         </div>
       ))}
 
-      <p aria-live="polite" className="mt-3 text-[12px] leading-relaxed text-ink-3">
+      <p aria-live="polite" className="mt-3 text-[13px] leading-relaxed text-ink-3">
         {line}
       </p>
 
-      <button className="press mt-3 w-full rounded-[10px] border border-ink py-2.5 text-[14px] font-medium">
+      <button className="press mt-3 w-full rounded-[10px] border border-ink py-2.5 text-[15px] font-medium">
         Save
       </button>
     </form>

@@ -38,7 +38,7 @@ export default function SubjectSheet() {
           }}
           className="space-y-3"
         >
-          <p className="text-[10px] uppercase tracking-[0.16em] text-ink-3">New subject</p>
+          <p className="eyebrow">New subject</p>
 
           <div className="grid grid-cols-[1fr_110px] gap-2">
             <input
@@ -46,28 +46,28 @@ export default function SubjectSheet() {
               required
               placeholder="Subject name"
               aria-label="Subject name"
-              className="w-full rounded-[10px] border border-rule bg-ash px-3 py-3 text-[15px]"
+              className="w-full rounded-[10px] border border-rule bg-ash px-3 py-3 text-[16px]"
             />
             <input
               name="code"
               required
               placeholder="Code"
               aria-label="Code"
-              className="w-full rounded-[10px] border border-rule bg-ash px-3 py-3 text-[15px]"
+              className="w-full rounded-[10px] border border-rule bg-ash px-3 py-3 text-[16px]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <label className="flex flex-col gap-1 text-[10px] uppercase tracking-[0.12em] text-ink-3">
+            <label className="flex flex-col gap-1 eyebrow">
               Exam
               <input
                 name="examDate"
                 type="date"
                 required
-                className="tabular rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[14px]"
+                className="tabular rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[15px]"
               />
             </label>
-            <label className="flex flex-col gap-1 text-[10px] uppercase tracking-[0.12em] text-ink-3">
+            <label className="flex flex-col gap-1 eyebrow">
               Credits
               <input
                 name="credits"
@@ -75,7 +75,7 @@ export default function SubjectSheet() {
                 min={0}
                 max={12}
                 placeholder="4"
-                className="tabular rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[14px]"
+                className="tabular rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[15px]"
               />
             </label>
           </div>
@@ -85,10 +85,10 @@ export default function SubjectSheet() {
             rows={5}
             placeholder="Topics, one per line"
             aria-label="Topics"
-            className="w-full resize-none rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[14px]"
+            className="w-full resize-none rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[15px]"
           />
 
-          <button className="press w-full rounded-[10px] bg-ink py-3 text-[14px] font-medium text-paper">Add subject</button>
+          <button className="press w-full rounded-[10px] bg-ink py-3 text-[15px] font-medium text-paper">Add subject</button>
         </form>
       </dialog>
     </>

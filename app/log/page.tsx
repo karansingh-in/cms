@@ -45,7 +45,7 @@ export default function Log() {
   return (
     <main className="pt-7">
       <div className="flex items-baseline justify-between">
-        <h1 className="font-display text-[34px] leading-[1.05] tracking-[-0.02em]">Log</h1>
+        <h1 className="page-title">Log</h1>
         <div className="flex gap-4">
           <ExportButton />
           <PrintButton>PDF</PrintButton>
@@ -63,7 +63,7 @@ export default function Log() {
           rows={2}
           placeholder="What did you do?"
           aria-label="Entry"
-          className="w-full resize-none rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
+          className="w-full resize-none rounded-[10px] border border-rule bg-paper px-3 py-2.5 text-[16px]"
         />
         <div className="grid grid-cols-2 gap-2">
           <input
@@ -71,14 +71,14 @@ export default function Log() {
             placeholder="Category"
             aria-label="Category"
             list="log-categories"
-            className="w-full rounded-[12px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+            className="w-full rounded-[12px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
           />
           <input
             name="day"
             type="date"
             defaultValue={today}
             aria-label="Date"
-            className="tabular w-full rounded-[12px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+            className="tabular w-full rounded-[12px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
           />
         </div>
         <input
@@ -86,33 +86,33 @@ export default function Log() {
           type="url"
           placeholder="Link (optional)"
           aria-label="Link"
-          className="w-full rounded-[12px] border border-rule bg-paper px-3 py-2.5 text-[14px]"
+          className="w-full rounded-[12px] border border-rule bg-paper px-3 py-2.5 text-[15px]"
         />
         <datalist id="log-categories">
           {CATEGORIES.map((c) => (
             <option key={c} value={c} />
           ))}
         </datalist>
-        <button className="press w-full rounded-[12px] bg-ink py-3 text-[14px] font-medium text-paper">
+        <button className="press w-full rounded-[12px] bg-ink py-3 text-[15px] font-medium text-paper">
           Add entry
         </button>
       </form>
 
-      {logs.length === 0 && <p className="mt-6 text-[13px] text-ink-2">Nothing logged yet.</p>}
+      {logs.length === 0 && <p className="mt-6 text-[14px] text-ink-2">Nothing logged yet.</p>}
 
       {[...months.entries()].map(([key, entries]) => (
         <section key={key} className="mt-9">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-[10px] uppercase tracking-[0.16em] text-ink-3">{monthLabel(key)}</h2>
-            <span className="tabular text-[11px] text-ink-3">{entries.length}</span>
+            <h2 className="eyebrow">{monthLabel(key)}</h2>
+            <span className="tabular text-[12px] text-ink-3">{entries.length}</span>
           </div>
           <ul className="mt-1">
             {entries.map((entry) => (
               <li key={entry.id} className="flex items-start gap-3 border-b border-rule py-3.5">
                 <span className={`mt-2 size-1.5 shrink-0 rounded-full ${DOT[entry.category] ?? "bg-ink-3"}`} aria-hidden />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[15px] leading-snug">{entry.text}</p>
-                  <p className="tabular mt-1 text-[11px] text-ink-3">
+                  <p className="text-[16px] leading-snug">{entry.text}</p>
+                  <p className="tabular mt-1 text-[12px] text-ink-3">
                     {dayLabel(entry.day)} · {entry.category}
                     {entry.link && (
                       <>

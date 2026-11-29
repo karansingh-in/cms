@@ -3,9 +3,9 @@
 @theme {
   --color-paper: #f6f2e9;
   --color-ink: #16130f;
-  --color-ink-2: #514b43;
-  --color-ink-3: #6f685f;
-  --color-rule: #ddd5c7;
+  --color-ink-2: #433d36;
+  --color-ink-3: #5c554c;
+  --color-rule: #d5ccbe;
   --color-ash: #efe9dd;
 
   /* Cardinal, warm clay, cool steel. One accent, two quiet secondaries. */
@@ -13,11 +13,11 @@
   --color-clay: #9a5f28;
   --color-steel: #5c6470;
 
-  --heat-0: #e7e0d2;
-  --heat-1: #e7d0c7;
-  --heat-2: #d9b2a7;
-  --heat-3: #c08c7f;
-  --heat-4: #a2574a;
+  --heat-0: #e3dbcd;
+  --heat-1: #dfc4b8;
+  --heat-2: #d0a396;
+  --heat-3: #b87b6c;
+  --heat-4: #964a3d;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-newsreader), Georgia, serif;
@@ -36,10 +36,32 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overscroll-behavior-y: contain;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+    color: var(--color-ink);
+  }
+
+  input:not([type="hidden"]),
+  textarea,
+  select {
+    min-height: 46px;
+  }
+
+  textarea {
+    min-height: 72px;
   }
 
   /* Tabular figures wherever a number must line up with another number. */
@@ -76,6 +98,47 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer components {
+  /* Semantic type roles: one scale, reused on every screen. */
+  .screen-title {
+    font-family: var(--font-display);
+    font-size: 38px;
+    line-height: 1.06;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: 34px;
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+  }
+
+  .meta-copy {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-ink-2);
   }
 }
 
@@ -121,6 +184,34 @@
   }
 }
 
+/* One authored entrance for a screen; no scattered motion. */
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+main {
+  animation: screen-in 280ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.tile,
+.rows > li {
+  transition:
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tile:hover,
+.rows > li:hover {
+  background-color: color-mix(in srgb, var(--color-ash) 92%, var(--color-accent));
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -155,21 +246,21 @@ dialog.sheet::backdrop {
 /* Dark mode is a token swap, not a second design. True black: this is an OLED phone. */
 .dark {
   --color-paper: #000000;
-  --color-ink: #f0ece3;
-  --color-ink-2: #a49d93;
-  --color-ink-3: #7b746b;
-  --color-rule: #1e1b18;
-  --color-ash: #0b0a09;
+  --color-ink: #f6f2ea;
+  --color-ink-2: #d2cabf;
+  --color-ink-3: #a9a097;
+  --color-rule: #2c2723;
+  --color-ash: #11100e;
 
   --color-accent: #c44f42;
   --color-clay: #c98a5a;
   --color-steel: #8b93a1;
 
-  --heat-0: #191614;
-  --heat-1: #2a1b18;
-  --heat-2: #3d2420;
-  --heat-3: #542e28;
-  --heat-4: #713c33;
+  --heat-0: #24211e;
+  --heat-1: #3d2c25;
+  --heat-2: #59382e;
+  --heat-3: #7c4738;
+  --heat-4: #a85c49;
 
   color-scheme: dark;
 }

@@ -40,10 +40,10 @@ export default function Settings() {
 
   return (
     <main className="pt-7">
-      <h1 className="font-display text-[34px] leading-[1.05] tracking-[-0.02em]">Settings</h1>
+      <h1 className="page-title">Settings</h1>
 
       <section className="mt-8" aria-labelledby="you">
-        <h2 id="you" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <h2 id="you" className="eyebrow">
           You
         </h2>
         <form
@@ -55,14 +55,14 @@ export default function Settings() {
             defaultValue={store.name()}
             placeholder="Your name"
             aria-label="Your name"
-            className="min-w-0 flex-1 rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[14px]"
+            className="min-w-0 flex-1 rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[15px]"
           />
-          <button className="press rounded-[10px] border border-rule px-4 text-[13px] text-ink-2">Save</button>
+          <button className="press rounded-[10px] border border-rule px-4 text-[14px] text-ink-2">Save</button>
         </form>
       </section>
 
       <section className="mt-8" aria-labelledby="appearance">
-        <h2 id="appearance" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <h2 id="appearance" className="eyebrow">
           Appearance
         </h2>
         <div className="mt-2 grid grid-cols-2 gap-2">
@@ -80,7 +80,7 @@ export default function Settings() {
                   setTheme(option.value);
                   setLocalTheme(option.value);
                 }}
-                className={`press w-full rounded-[10px] border py-3 text-[14px] ${
+                className={`press w-full rounded-[10px] border py-3 text-[15px] ${
                   active ? "border-ink bg-ink text-paper" : "border-rule text-ink-2"
                 }`}
               >
@@ -92,7 +92,7 @@ export default function Settings() {
       </section>
 
       <section className="mt-8" aria-labelledby="alerts">
-        <h2 id="alerts" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <h2 id="alerts" className="eyebrow">
           Alerts
         </h2>
         <div className="mt-1">
@@ -103,41 +103,41 @@ export default function Settings() {
       <dl className="mt-8">
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-baseline justify-between border-b border-rule py-3.5">
-            <dt className="text-[14px] text-ink-2">{label}</dt>
-            <dd className="max-w-[60%] truncate text-[14px]">{value}</dd>
+            <dt className="text-[15px] text-ink-2">{label}</dt>
+            <dd className="max-w-[60%] truncate text-[15px]">{value}</dd>
           </div>
         ))}
       </dl>
 
       <Link
         href="/widget"
-        className="press mt-8 flex items-center justify-between border-y border-rule py-3.5 text-[14px]"
+        className="press mt-8 flex items-center justify-between border-y border-rule py-3.5 text-[15px]"
       >
         Home screen widgets
-        <span className="text-[12px] text-ink-3">Preview</span>
+        <span className="text-[13px] text-ink-3">Preview</span>
       </Link>
 
       <section className="mt-8" aria-labelledby="exams">
-        <h2 id="exams" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <h2 id="exams" className="eyebrow">
           Exam dates
         </h2>
         <ul className="mt-1">
           {store.listSubjects().map((s) => (
             <li key={s.id} className="flex items-baseline justify-between border-b border-rule py-3.5">
-              <span className="min-w-0 truncate text-[14px]">{s.name}</span>
-              <span className="tabular shrink-0 text-[13px] text-ink-2">{dayLabel(s.examDate)}</span>
+              <span className="min-w-0 truncate text-[15px]">{s.name}</span>
+              <span className="tabular shrink-0 text-[14px] text-ink-2">{dayLabel(s.examDate)}</span>
             </li>
           ))}
         </ul>
       </section>
 
       <section className="mt-8" aria-labelledby="data">
-        <h2 id="data" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+        <h2 id="data" className="eyebrow">
           Data
         </h2>
         <button
           onClick={() => file.current?.click()}
-          className="press mt-2 w-full rounded-[10px] border border-rule py-3 text-[14px] text-ink-2"
+          className="press mt-2 w-full rounded-[10px] border border-rule py-3 text-[15px] text-ink-2"
         >
           Import old data
         </button>
@@ -151,7 +151,7 @@ export default function Settings() {
             if (chosen) importFile(chosen);
           }}
         />
-        {message && <p className="mt-2 text-[12px] text-ink-3">{message}</p>}
+        {message && <p className="mt-2 text-[13px] text-ink-3">{message}</p>}
 
         <button
           onClick={() => {
@@ -159,7 +159,7 @@ export default function Settings() {
             setCellular(!cellular);
           }}
           aria-pressed={cellular}
-          className="press mt-4 flex w-full items-center justify-between border-t border-rule py-3.5 text-left text-[14px] text-ink-2"
+          className="press mt-4 flex w-full items-center justify-between border-t border-rule py-3.5 text-left text-[15px] text-ink-2"
         >
           Download PDFs on cellular
           <span className={cellular ? "text-accent" : "text-ink-3"}>{cellular ? "On" : "Off"}</span>
@@ -172,7 +172,7 @@ export default function Settings() {
         }}
         className="mt-10"
       >
-        <button className="press w-full rounded-[10px] border border-rule py-3 text-[14px]">Sign out</button>
+        <button className="press w-full rounded-[10px] border border-rule py-3 text-[15px]">Sign out</button>
       </form>
     </main>
   );

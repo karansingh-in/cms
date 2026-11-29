@@ -94,17 +94,17 @@ export default function Today() {
   return (
     <main className="pt-7">
       <div className="flex items-start justify-between gap-4">
-        <p className="mt-2.5 text-[10px] uppercase tracking-[0.18em] text-ink-3">{longDate(today)}</p>
+        <p className="mt-2.5 eyebrow">{longDate(today)}</p>
         <Link
           href="/settings"
           aria-label="Settings"
-          className="press -mr-2 grid size-10 place-items-center rounded-full text-ink-3 hover:text-ink"
+          className="press -mr-2 grid size-12 place-items-center rounded-full border border-rule bg-ash text-ink-2 hover:border-accent hover:text-accent"
         >
-          <Settings size={18} strokeWidth={1.6} aria-hidden />
+          <Settings size={22} strokeWidth={1.7} aria-hidden />
         </Link>
       </div>
 
-      <h1 className="mt-2.5 font-display text-[36px] leading-[1.06] tracking-[-0.022em]">
+      <h1 className="mt-2.5 screen-title">
         {greeting()}
         {name && (
           <>
@@ -120,16 +120,16 @@ export default function Today() {
 
       <section className="mt-11" aria-labelledby="studying">
         <div className="flex items-baseline justify-between">
-          <h2 id="studying" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+          <h2 id="studying" className="eyebrow">
             Self-study
           </h2>
-          <Link href="/study" className="press text-[12px] text-ink-3 hover:text-ink">
+          <Link href="/study" className="press text-[13px] text-ink-3 hover:text-ink">
             All
           </Link>
         </div>
 
         {studying.length === 0 ? (
-          <p className="mt-3 text-[14px] text-ink-2">
+          <p className="mt-3 text-[15px] text-ink-2">
             <Link href="/study" className="underline decoration-rule underline-offset-4 hover:text-ink">
               Add a course
             </Link>{" "}
@@ -141,8 +141,8 @@ export default function Today() {
               <li key={c.id}>
                 <Link href="/study" className="press block py-3.5">
                   <div className="flex items-baseline justify-between gap-4">
-                    <span className="min-w-0 truncate text-[15px]">{c.title}</span>
-                    <span className="tabular shrink-0 text-[12px] text-ink-3">
+                    <span className="min-w-0 truncate text-[16px]">{c.title}</span>
+                    <span className="tabular shrink-0 text-[13px] text-ink-3">
                       {c.done}/{c.units}
                     </span>
                   </div>
@@ -153,7 +153,7 @@ export default function Today() {
                         style={{ width: `${Math.round((c.done / c.units) * 100)}%` }}
                       />
                     </span>
-                    <span className="shrink-0 text-[11px] text-ink-3">{c.source}</span>
+                    <span className="shrink-0 text-[12px] text-ink-3">{c.source}</span>
                   </div>
                 </Link>
               </li>
@@ -164,17 +164,17 @@ export default function Today() {
 
       <section className="mt-11" aria-labelledby="due">
         <div className="flex items-baseline justify-between">
-          <h2 id="due" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+          <h2 id="due" className="eyebrow">
             Due in ten days
           </h2>
-          <Link href="/tasks" className="press text-[12px] text-ink-3 hover:text-ink">
+          <Link href="/tasks" className="press text-[13px] text-ink-3 hover:text-ink">
             All
           </Link>
         </div>
 
         <div className="tile mt-2.5 px-4">
           {shown.length === 0 ? (
-            <p className="py-4 text-[14px] text-ink-2">Nothing due.</p>
+            <p className="py-4 text-[15px] text-ink-2">Nothing due.</p>
           ) : (
             <ul className="rows">
               {shown.map((row) => {
@@ -205,12 +205,12 @@ export default function Today() {
                     )}
 
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[15px]">{row.title}</p>
-                      <p className="mt-0.5 truncate text-[12px] text-ink-3">{row.meta}</p>
+                      <p className="truncate text-[16px]">{row.title}</p>
+                      <p className="mt-0.5 truncate text-[13px] text-ink-3">{row.meta}</p>
                     </div>
 
                     <span
-                      className={`tabular shrink-0 text-[12px] ${
+                      className={`tabular shrink-0 text-[13px] ${
                         label === "today" ? "font-medium text-accent" : "text-ink-3"
                       }`}
                     >
@@ -224,7 +224,7 @@ export default function Today() {
         </div>
 
         {rows.length > shown.length && (
-          <Link href="/tasks" className="press mt-3 inline-block text-[13px] text-ink-2 underline decoration-rule underline-offset-4">
+          <Link href="/tasks" className="press mt-3 inline-block text-[14px] text-ink-2 underline decoration-rule underline-offset-4">
             {rows.length - shown.length} more
           </Link>
         )}
@@ -236,9 +236,9 @@ export default function Today() {
           className="press mt-11 flex items-center gap-4 border-y border-rule py-3.5"
         >
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] uppercase tracking-[0.16em] text-ink-3">Building</p>
-            <p className="mt-1 truncate text-[15px]">{project.name}</p>
-            <p className="mt-0.5 text-[12px] text-ink-2">{STATUS[project.status]}</p>
+            <p className="eyebrow">Building</p>
+            <p className="mt-1 truncate text-[16px]">{project.name}</p>
+            <p className="mt-0.5 text-[13px] text-ink-2">{STATUS[project.status]}</p>
           </div>
           <ArrowUpRight size={17} strokeWidth={1.5} className="shrink-0 text-ink-3" aria-hidden />
         </Link>
@@ -246,17 +246,17 @@ export default function Today() {
 
       <section className="mt-11 flex items-end justify-between gap-4 border-t border-rule pt-4" aria-labelledby="degree">
         <div>
-          <h2 id="degree" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+          <h2 id="degree" className="eyebrow">
             CGPA
           </h2>
           <p className="mt-1 flex items-baseline gap-1">
             <span className="tabular font-display text-[24px] leading-none tracking-[-0.02em]">
               {st.cgpa === null ? "—" : formatGpa(st.cgpa)}
             </span>
-            <span className="text-[11px] text-ink-3">/10</span>
+            <span className="text-[12px] text-ink-3">/10</span>
           </p>
         </div>
-        <p className="max-w-[62%] text-right text-[12px] leading-snug text-ink-2">{degree}</p>
+        <p className="max-w-[62%] text-right text-[13px] leading-snug text-ink-2">{degree}</p>
       </section>
     </main>
   );

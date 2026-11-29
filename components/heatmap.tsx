@@ -29,7 +29,7 @@ export default function Heatmap({
     <div
       role="img"
       aria-label={`${total} ${total === 1 ? "entry" : "entries"} over the last ${weeks} weeks`}
-      className="grid w-full auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]"
+      className="grid w-full auto-cols-fr grid-flow-col grid-rows-7 gap-[4px]"
     >
       {days.map((day) => {
         if (day > today)
@@ -40,7 +40,7 @@ export default function Heatmap({
           <span
             key={day}
             title={day}
-            className={`aspect-square w-full rounded-[2px] ${level(n)}`}
+            className={`aspect-square w-full rounded-[3px] ${level(n)}`}
           />
         );
       })}

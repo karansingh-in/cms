@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
+import ErrorBoundary from "@/components/error-boundary";
 import Guard from "@/components/guard";
 import Providers from "@/components/providers";
 import Shell from "@/components/shell";
@@ -34,11 +35,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
-        <Providers>
-          <Guard>
-            <Shell>{children}</Shell>
-          </Guard>
-        </Providers>
+        <ErrorBoundary>
+          <Providers>
+            <Guard>
+              <Shell>{children}</Shell>
+            </Guard>
+          </Providers>
+        </ErrorBoundary>
       </body>
     </html>
   );

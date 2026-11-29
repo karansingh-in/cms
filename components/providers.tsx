@@ -3,7 +3,7 @@
 import { App as CapApp } from "@capacitor/app";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { collection, onSnapshot } from "firebase/firestore";
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { auth, db } from "@/lib/firebase";
 import { pushWidget, isNative } from "@/lib/native";
 import { setSnapshot } from "@/lib/store";
@@ -24,12 +24,14 @@ export const useData = () => useContext(DataCtx);
 export default function Providers({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
+  const authReported = useRef(false);
   const [state, setState] = useState<State | null>(null);
   const [hasState, setHasState] = useState(false);
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [sessions, setSessions] = useState<Session[]>([]);
 
   useEffect(() => onAuthStateChanged(auth, (next) => {
+    authReported.current = true;
     setUser(next);
     setReady(true);
     if (!next) {
@@ -39,6 +41,16 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       setSessions([]);
     }
   }), []);
+
+  // Firebase can stay quiet for a while on a cold offline start. Do not hold the
+  // whole app behind its callback: show the login gate instead of a dead spinner.
+  // Signing in still works as soon as the network is back.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (!authReported.current) setReady(true);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (!user) return;

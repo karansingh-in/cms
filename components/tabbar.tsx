@@ -28,7 +28,8 @@ export default function TabBar() {
   const [pending, start] = useTransition();
 
 
-  if (pathname === "/login" || pathname === "/unlock") return null;
+  const clean = pathname.replace(/\/$/, "");
+  if (clean === "/login" || clean === "/unlock") return null;
 
   const today = studyDay();
   const tomorrow = addDays(today, 1);

@@ -14,7 +14,7 @@ export default function Guard({ children }: { children: React.ReactNode }) {
   const { loading } = useData();
   const pathname = usePathname();
   const router = useRouter();
-  const isLogin = pathname === "/login";
+  const isLogin = pathname.replace(/\/$/, "") === "/login";
 
   useEffect(() => {
     if (!ready) return;

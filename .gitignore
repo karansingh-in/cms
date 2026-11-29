@@ -20,3 +20,7 @@ android/keystore.properties
 android/app/synesis-release.jks
 assets/
 release/
+
+# Firebase service-account keys
+paper-pipeline/service-account.json
+firebase-adminsdk-*.json

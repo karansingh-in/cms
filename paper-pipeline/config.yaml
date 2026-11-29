@@ -1,0 +1,18 @@
+categories:
+  - cs.LG
+  - cs.CR
+  - cs.CL
+  - cs.AI
+
+# Used by scoring in phase 2. Higher weight when a term hits the title.
+interests:
+  - retrieval augmented generation
+  - language model agents
+  - reasoning and planning
+  - efficient inference
+  - model security and privacy
+  - multimodal learning
+
+daily_pick_count: 5
+request_delay_seconds: 3
+max_results_per_category: 100

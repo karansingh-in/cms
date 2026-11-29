@@ -21,6 +21,8 @@ from pathlib import Path
 
 import yaml
 
+from scoring.keyword_score import score_one
+
 API = "https://export.arxiv.org/api/query"
 NS = {"a": "http://www.w3.org/2005/Atom"}
 ARXIV_ID = re.compile(r"(\d{4}\.\d{4,5})")
@@ -125,6 +127,21 @@ def firestore():
     return admin_fs.client()
 
 
+def enrich(papers: list[dict], config: dict) -> list[dict]:
+    """Score every paper; only the daily picks carry a digest date."""
+    interests = config["interests"]
+    scored = [(paper, *score_one(interests, paper)) for paper in papers]
+    scored.sort(key=lambda row: -row[1])
+    digest_date = datetime.now(timezone.utc).date().isoformat()
+    picks = int(config["daily_pick_count"])
+    for rank, (paper, score, matched) in enumerate(scored):
+        paper["score"] = score
+        paper["whyRead"] = f"Matches: {', '.join(matched)}." if matched else "New in your categories."
+        paper["topics"] = matched
+        paper["date"] = digest_date if rank < picks else None
+    return papers
+
+
 def store(papers: list[dict]) -> int:
     database = firestore()
     collection = database.collection("papers")
@@ -142,15 +159,39 @@ def store(papers: list[dict]) -> int:
                 "pdfUrl": paper["pdfUrl"],
                 "source": paper["source"],
                 "publishedAt": paper["publishedAt"],
-                "score": 0,
-                "whyRead": "",
-                "topics": [],
+                "score": paper.get("score", 0),
+                "whyRead": paper.get("whyRead", ""),
+                "topics": paper.get("topics", []),
                 "fetchedAt": fetched_at,
-                "date": None,
+                "date": paper.get("date"),
             }
         )
         written += 1
     return written
+
+
+def push_digest(count: int) -> int:
+    """One notification per device after the digest is written."""
+    from firebase_admin import messaging
+
+    database = firestore()
+    tokens = [
+        device.id
+        for user in database.collection("users").stream()
+        for device in user.reference.collection("devices").stream()
+    ]
+    if not tokens:
+        return 0
+    response = messaging.send_each_for_multicast(
+        messaging.MulticastMessage(
+            notification=messaging.Notification(
+                title="Synesis",
+                body=f"{count} new paper{'s' if count != 1 else ''} today",
+            ),
+            tokens=tokens,
+        )
+    )
+    return response.success_count
 
 
 def main() -> int:
@@ -160,8 +201,9 @@ def main() -> int:
     args = parser.parse_args()
 
     config = load_config(Path(args.config))
-    papers = collect(config)
-    print(f"Fetched {len(papers)} papers for {previous_day()[0][:8]} across {len(config['categories'])} categories.")
+    papers = enrich(collect(config), config)
+    picks = sum(1 for paper in papers if paper["date"])
+    print(f"Fetched {len(papers)} papers for {previous_day()[0][:8]}; {picks} picked as today's digest.")
 
     if args.dry_run:
         for paper in papers[:10]:
@@ -170,7 +212,9 @@ def main() -> int:
             print(f"  ... {len(papers) - 10} more")
         return 0
 
-    print(f"Wrote {store(papers)} new papers to Firestore.")
+    written = store(papers)
+    sent = push_digest(picks) if picks else 0
+    print(f"Wrote {written} new papers to Firestore; sent {sent} push notifications.")
     return 0
 
 

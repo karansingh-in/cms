@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(SynesisWidgetPlugin.class);
+        registerPlugin(PaperFilesPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

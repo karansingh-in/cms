@@ -22,7 +22,15 @@ export default function Library() {
     <main className="pt-7">
       <h1 className="font-display text-[34px] leading-[1.05] tracking-[-0.02em]">Library</h1>
 
-      <Link href="/log" className="press mt-6 flex items-center gap-4 border-y border-rule py-3.5">
+      <Link href="/papers" className="press mt-6 flex items-center gap-4 border-y border-rule py-3.5">
+        <div className="min-w-0 flex-1">
+          <p className="text-[10px] uppercase tracking-[0.16em] text-ink-3">Paper feed</p>
+          <p className="mt-1 text-[15px]">Today&apos;s picks</p>
+        </div>
+        <ArrowUpRight size={17} strokeWidth={1.5} className="shrink-0 text-ink-3" aria-hidden />
+      </Link>
+
+      <Link href="/log" className="press flex items-center gap-4 border-b border-rule py-3.5">
         <div className="min-w-0 flex-1">
           <p className="text-[10px] uppercase tracking-[0.16em] text-ink-3">Log</p>
           <p className="mt-1 text-[15px]">

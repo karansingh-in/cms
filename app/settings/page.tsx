@@ -9,6 +9,7 @@ import { parseBackup } from "@/lib/import";
 import { applyTheme, currentTheme } from "@/lib/theme";
 import ReminderToggle from "@/components/reminder-toggle";
 import { useAuth, useData } from "@/components/providers";
+import { cellularAllowed, setCellularAllowed } from "@/lib/paper-files";
 import { store } from "@/lib/store";
 
 export default function Settings() {
@@ -17,6 +18,7 @@ export default function Settings() {
   const file = useRef<HTMLInputElement>(null);
   const [theme, setLocalTheme] = useState(currentTheme());
   const [message, setMessage] = useState("");
+  const [cellular, setCellular] = useState(cellularAllowed());
 
   const rows = [
     ["Account", user?.email ?? "Signed in"],
@@ -150,6 +152,18 @@ export default function Settings() {
           }}
         />
         {message && <p className="mt-2 text-[12px] text-ink-3">{message}</p>}
+
+        <button
+          onClick={() => {
+            setCellularAllowed(!cellular);
+            setCellular(!cellular);
+          }}
+          aria-pressed={cellular}
+          className="press mt-4 flex w-full items-center justify-between border-t border-rule py-3.5 text-left text-[14px] text-ink-2"
+        >
+          Download PDFs on cellular
+          <span className={cellular ? "text-accent" : "text-ink-3"}>{cellular ? "On" : "Off"}</span>
+        </button>
       </section>
 
       <form

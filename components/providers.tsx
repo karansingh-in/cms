@@ -7,6 +7,8 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import { auth, db } from "@/lib/firebase";
 import { pushWidget, isNative } from "@/lib/native";
 import { setSnapshot } from "@/lib/store";
+import { registerPush, watchPushToken } from "@/lib/push-client";
+import { prunePapers } from "@/lib/paper-files";
 import { EMPTY_STATE, type Doc, type LogEntry, type Session, type State } from "@/lib/types";
 
 type AuthValue = { user: User | null; ready: boolean };
@@ -54,6 +56,13 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!user) return;
+    let unwatch: (() => void) | undefined;
+    registerPush(user.uid).then(() => watchPushToken(user.uid)).then((stop) => { unwatch = stop; });
+    return () => unwatch?.();
+  }, [user]);
+
+  useEffect(() => {
+    if (!user) return;
     // One listener for the whole database: it is a handful of documents.
     return onSnapshot(collection(db, "synesis"), (snap) => {
       let next: State = EMPTY_STATE;
@@ -85,6 +94,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   // The app may have been closed for a day; refresh the widget the moment it comes back.
   useEffect(() => {
     if (!isNative()) return;
+    prunePapers();
     const handle = CapApp.addListener("appStateChange", ({ isActive }) => {
       if (isActive && state) pushWidget(state, logs);
     });

@@ -59,6 +59,18 @@ Settings → Reminders schedules a local notification at 01:00 daily and Sunday 
 
 Server actions became client functions in `lib/actions.ts`; `middleware.ts`, the passcode, web push, cron routes, Markdown API route, `vercel.json` and the Supabase schema are gone. Course and subject detail pages use query parameters (`?id=`, `?code=`, `?m=`) because a static export cannot pre-render ids that live in Firestore. PDF export becomes clipboard copy inside the APK; the browser build keeps Print.
 
+## Paper feed
+
+`paper-pipeline/` runs daily at 00:30 UTC from GitHub Actions. It fetches the previous UTC day's arXiv papers for the categories in `config.yaml`, scores title and abstract against the interests list, writes new papers to `papers/{arxivId}`, marks the top five with `date` = digest day, and sends one FCM push per registered device. `--dry-run` prints instead of writing.
+
+Add the repository secret **FIREBASE_SERVICE_ACCOUNT** (full service-account JSON). Paste `firebase/firestore.rules` again — it now also covers `papers/{id}` (admin-only writes) and `users/{uid}/paperState|devices` (owner-only).
+
+**For push to work**, register an Android app in the same Firebase project (`com.karansingh.synesis`) and place the downloaded `google-services.json` in `android/app/`. It is gitignored. Without it the app still builds and runs; push registration silently no-ops.
+
+The Papers screen lives at `/papers`, linked from Library. It reads the five picks with today's `date`, writes reading state to `users/{uid}/paperState/{arxivId}`, and caches each PDF to app-private storage. PDFs open in the system viewer; downloads over cellular are off by default in Settings; files older than 14 days are deleted on app start.
+
+`scoring/embedding_score.py` is a stub with `score_papers()` raising `NotImplementedError`; its ordering tests are marked `xfail` until you write the body.
+
 ## Checks
 
 ```bash

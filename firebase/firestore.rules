@@ -5,6 +5,18 @@ service cloud.firestore {
       allow read, write: if request.auth != null
                          && request.auth.uid == 'nHViTRPt8Gf2EZvedB1OAw8T0wB2';
     }
+
+    // The pipeline is the only writer. The app reads today's digest.
+    match /papers/{paperId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // Per-user reading state and device tokens: owner only.
+    match /users/{uid}/{collection}/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

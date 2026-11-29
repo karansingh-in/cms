@@ -1,12 +1,13 @@
+"use client";
+
+import { useData } from "@/components/providers";
 import Link from "next/link";
 import { ArrowUpRight, Check, Settings } from "lucide-react";
-import { toggleTask } from "@/app/actions";
+import { toggleTask } from "@/lib/actions";
 import Heatmap from "@/components/heatmap";
 import { ceiling, formatGpa, standing } from "@/lib/cgpa";
 import { addDays, daysUntil, greeting, ROMAN, studyDay } from "@/lib/day";
 import { logCounts, store, type Project } from "@/lib/store";
-
-export const dynamic = "force-dynamic";
 
 const HORIZON_DAYS = 10;
 const MAX_ROWS = 6;
@@ -27,11 +28,12 @@ function when(day: string): string {
   return `${d}d`;
 }
 
-export default async function Today() {
+export default function Today() {
+  useData();
   const today = studyDay();
   const horizon = addDays(today, HORIZON_DAYS);
 
-  const [logs, tasks, assessments, courses, semesters, target, selfCourses, projects, name] = await Promise.all([
+  const [logs, tasks, assessments, courses, semesters, target, selfCourses, projects, name] = [
     store.listLogs(),
     store.listTasks(),
     store.listAssessments(),
@@ -41,7 +43,7 @@ export default async function Today() {
     store.listSelfCourses(),
     store.listProjects(),
     store.name(),
-  ]);
+  ]
 
   const counts = logCounts(logs);
   const courseName = (id: string) => courses.find((c) => c.id === id)?.name ?? "Course";
@@ -194,7 +196,7 @@ export default async function Today() {
                       </form>
                     ) : (
                       <Link
-                        href={`/grades/${assessments.find((a) => a.id === row.id)?.courseId ?? ""}`}
+                        href={`/grades/course?id=${assessments.find((a) => a.id === row.id)?.courseId ?? ""}`}
                         aria-label={`Open ${row.title}`}
                         className="press -my-2 grid size-9 shrink-0 place-items-center text-accent/70"
                       >

@@ -1,9 +1,10 @@
+"use client";
+
+import { useData } from "@/components/providers";
 import Link from "next/link";
 import { ArrowUpRight, Plus, Trash2 } from "lucide-react";
-import { addLink, addProject, removeLink, removeProject, setProjectStatus } from "@/app/actions";
+import { addLink, addProject, removeLink, removeProject, setProjectStatus } from "@/lib/actions";
 import { store, type Project } from "@/lib/store";
-
-export const dynamic = "force-dynamic";
 
 const NEXT: Record<Project["status"], { to: Project["status"]; label: string }> = {
   idea: { to: "building", label: "Start" },
@@ -13,8 +14,9 @@ const NEXT: Record<Project["status"], { to: Project["status"]; label: string }> 
 
 const STATUS: Record<Project["status"], string> = { idea: "Idea", building: "Building", shipped: "Shipped" };
 
-export default async function Library() {
-  const [projects, links, logs] = await Promise.all([store.listProjects(), store.listLinks(), store.listLogs()]);
+export default function Library() {
+  useData();
+  const [projects, links, logs] = [store.listProjects(), store.listLinks(), store.listLogs()]
 
   return (
     <main className="pt-7">

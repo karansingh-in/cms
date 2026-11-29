@@ -1,6 +1,10 @@
+"use client";
+
+import ExportButton from "@/components/export-button";
+import { useData } from "@/components/providers";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { addSelfCourse, bumpSelfCourse, removeSelfCourse, startSession, stopSession } from "@/app/actions";
+import { addSelfCourse, bumpSelfCourse, removeSelfCourse, startSession, stopSession } from "@/lib/actions";
 import ConfirmSubmit from "@/components/confirm-submit";
 import PrintButton from "@/components/print-button";
 import RunningClock from "@/components/running-clock";
@@ -11,16 +15,15 @@ import { coverage } from "@/lib/progress";
 import { minutesOn, store } from "@/lib/store";
 import { buildTriage } from "@/lib/triage";
 
-export const dynamic = "force-dynamic";
-
-export default async function Study() {
-  const [subjects, running, todaySessions, done, selfCourses] = await Promise.all([
+export default function Study() {
+  useData();
+  const [subjects, running, todaySessions, done, selfCourses] = [
     listSubjects(),
     store.running(),
     store.sessionsOn(studyDay()),
     store.doneSections(),
     store.listSelfCourses(),
-  ]);
+  ]
 
   const minutes = minutesOn(todaySessions, studyDay());
   const fallback = subjects[0]?.code;
@@ -84,9 +87,7 @@ export default async function Study() {
             Self-study
           </h2>
           <span className="flex items-baseline gap-3 text-[11px] text-ink-3">
-            <a href="/api/log/export" className="underline underline-offset-4">
-              Markdown
-            </a>
+            <ExportButton />
             <PrintButton>PDF</PrintButton>
           </span>
         </div>
@@ -222,7 +223,7 @@ export default async function Study() {
               const cov = coverage(s, done);
               return (
                 <li key={s.id}>
-                  <Link href={`/study/${s.code}`} className="press flex items-baseline justify-between gap-4 border-b border-rule py-4">
+                  <Link href={`/study/subject?code=${s.code}`} className="press flex items-baseline justify-between gap-4 border-b border-rule py-4">
                     <span className="min-w-0">
                       <span className="block truncate text-[15px]">{s.name}</span>
                       <span className="mt-0.5 block truncate text-[11px] text-ink-3">

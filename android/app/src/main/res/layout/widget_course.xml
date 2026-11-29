@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#000000"
+    android:padding="12dp">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CURRENT COURSE"
+        android:textColor="#7B746B"
+        android:textSize="10sp"
+        android:letterSpacing="0.16"
+        android:maxLines="1" />
+    <TextView android:id="@+id/courseName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textColor="#F0ECE3" android:textSize="19sp" android:maxLines="2" android:ellipsize="end" />
+    <TextView android:id="@+id/courseMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="#7B746B" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+    <View android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="8dp" android:background="#1E1B18" />
+    <TextView android:id="@+id/courseCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="#C44F42" android:textSize="12sp" android:maxLines="1" />
+</LinearLayout>

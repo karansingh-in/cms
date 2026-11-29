@@ -1,12 +1,14 @@
+"use client";
+
+import { useData } from "@/components/providers";
 import { Check, Trash2 } from "lucide-react";
-import { removeTask, toggleTask } from "@/app/actions";
+import { removeTask, toggleTask } from "@/lib/actions";
 import { dayLabel, daysUntil } from "@/lib/day";
 import { store } from "@/lib/store";
 
-export const dynamic = "force-dynamic";
-
-export default async function Tasks() {
-  const tasks = await store.listTasks();
+export default function Tasks() {
+  useData();
+  const tasks = store.listTasks();
   const open = tasks.filter((t) => !t.done);
   const done = tasks.filter((t) => t.done);
 

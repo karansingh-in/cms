@@ -1,0 +1,92 @@
+"use client";
+
+import { App as CapApp } from "@capacitor/app";
+import { onAuthStateChanged, type User } from "firebase/auth";
+import { collection, onSnapshot } from "firebase/firestore";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { auth, db } from "@/lib/firebase";
+import { pushWidget, isNative } from "@/lib/native";
+import { setSnapshot } from "@/lib/store";
+import { EMPTY_STATE, type Doc, type LogEntry, type Session, type State } from "@/lib/types";
+
+type AuthValue = { user: User | null; ready: boolean };
+const AuthCtx = createContext<AuthValue>({ user: null, ready: false });
+export const useAuth = () => useContext(AuthCtx);
+
+type DataValue = { doc: Doc; loading: boolean; hasState: boolean };
+const DataCtx = createContext<DataValue>({
+  doc: { state: EMPTY_STATE, logs: [], sessions: [] },
+  loading: true,
+  hasState: false,
+});
+export const useData = () => useContext(DataCtx);
+
+export default function Providers({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [ready, setReady] = useState(false);
+  const [state, setState] = useState<State | null>(null);
+  const [hasState, setHasState] = useState(false);
+  const [logs, setLogs] = useState<LogEntry[]>([]);
+  const [sessions, setSessions] = useState<Session[]>([]);
+
+  useEffect(() => onAuthStateChanged(auth, (next) => {
+    setUser(next);
+    setReady(true);
+    if (!next) {
+      setState(null);
+      setHasState(false);
+      setLogs([]);
+      setSessions([]);
+    }
+  }), []);
+
+  useEffect(() => {
+    if (!user) return;
+    // One listener for the whole database: it is a handful of documents.
+    return onSnapshot(collection(db, "synesis"), (snap) => {
+      let next: State = EMPTY_STATE;
+      let found = false;
+      const nextLogs: LogEntry[] = [];
+      const nextSessions: Session[] = [];
+
+      snap.forEach((row) => {
+        const data = row.data();
+        if (row.id === "state") {
+          next = { ...EMPTY_STATE, ...(data as Partial<State>) };
+          found = true;
+        } else if (row.id.startsWith("logs-") && Array.isArray(data.entries)) {
+          nextLogs.push(...(data.entries as LogEntry[]));
+        } else if (row.id.startsWith("sessions-") && Array.isArray(data.entries)) {
+          nextSessions.push(...(data.entries as Session[]));
+        }
+      });
+
+      nextLogs.sort((a, b) => a.day.localeCompare(b.day));
+      setState(next);
+      setHasState(found);
+      setLogs(nextLogs);
+      setSessions(nextSessions);
+      pushWidget(next, nextLogs);
+    });
+  }, [user]);
+
+  // The app may have been closed for a day; refresh the widget the moment it comes back.
+  useEffect(() => {
+    if (!isNative()) return;
+    const handle = CapApp.addListener("appStateChange", ({ isActive }) => {
+      if (isActive && state) pushWidget(state, logs);
+    });
+    return () => {
+      handle.then((h) => h.remove()).catch(() => {});
+    };
+  }, [state, logs]);
+
+  const doc = useMemo(() => ({ state: state ?? EMPTY_STATE, logs, sessions }), [state, logs, sessions]);
+  useEffect(() => setSnapshot(doc), [doc]);
+
+  return (
+    <AuthCtx.Provider value={{ user, ready }}>
+      <DataCtx.Provider value={{ doc, loading: !!user && state === null, hasState }}>{children}</DataCtx.Provider>
+    </AuthCtx.Provider>
+  );
+}

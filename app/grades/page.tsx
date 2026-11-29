@@ -1,20 +1,22 @@
+"use client";
+
+import { useData } from "@/components/providers";
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import { addCourse } from "@/app/actions";
+import { addCourse } from "@/lib/actions";
 import CgpaForm from "@/components/cgpa-form";
 import { formatGpa, standing } from "@/lib/cgpa";
 import { formatPercent, targetScore, weightedAverage } from "@/lib/calc";
 import { store } from "@/lib/store";
 
-export const dynamic = "force-dynamic";
-
-export default async function Grades() {
-  const [courses, assessments, semesters, target] = await Promise.all([
+export default function Grades() {
+  useData();
+  const [courses, assessments, semesters, target] = [
     store.listCourses(),
     store.listAssessments(),
     store.listSemesters(),
     store.cgpaTarget(),
-  ]);
+  ]
 
   const st = standing(semesters, target);
 
@@ -95,7 +97,7 @@ export default async function Grades() {
 
               return (
                 <li key={course.id} className="border-b border-rule">
-                  <Link href={`/grades/${course.id}`} className="press block py-4">
+                  <Link href={`/grades/course?id=${course.id}`} className="press block py-4">
                     <div className="flex items-baseline justify-between gap-4">
                       <p className="min-w-0 truncate text-[15px]">{course.name}</p>
                       <span className="tabular shrink-0 text-[15px]">{avg === null ? "—" : formatPercent(avg)}</span>

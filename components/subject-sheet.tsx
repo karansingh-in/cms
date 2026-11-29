@@ -2,7 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useRef } from "react";
-import { addSubject } from "@/app/actions";
+import { addSubject } from "@/lib/actions";
 
 export default function SubjectSheet() {
   const dialog = useRef<HTMLDialogElement>(null);

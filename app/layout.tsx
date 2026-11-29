@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Newsreader } from "next/font/google";
-import { cookies } from "next/headers";
 import "./globals.css";
-import TabBar from "@/components/tabbar";
-import { store } from "@/lib/store";
+import Guard from "@/components/guard";
+import Providers from "@/components/providers";
+import Shell from "@/components/shell";
+import { THEME_SCRIPT } from "@/lib/theme";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap" });
@@ -26,16 +27,18 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [courses, cookieStore] = await Promise.all([store.listCourses(), cookies()]);
-  // Black is the house look. Light stays available in Settings.
-  const dark = cookieStore.get("theme")?.value !== "light";
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${newsreader.variable}${dark ? " dark" : ""}`}>
+    <html lang="en" className={`${geist.variable} ${newsreader.variable} dark`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
-        <div className="mx-auto min-h-dvh w-full max-w-[520px] px-5 pb-32">{children}</div>
-        <TabBar courses={courses.map((c) => ({ id: c.id, name: c.name }))} />
+        <Providers>
+          <Guard>
+            <Shell>{children}</Shell>
+          </Guard>
+        </Providers>
       </body>
     </html>
   );

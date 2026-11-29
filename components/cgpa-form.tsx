@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { saveSemesters } from "@/app/actions";
+import { saveSemesters } from "@/lib/actions";
 import { ceiling, formatGpa, standing, type Semester } from "@/lib/cgpa";
 import { ROMAN } from "@/lib/day";
 

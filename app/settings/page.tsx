@@ -1,23 +1,40 @@
+"use client";
+
 import Link from "next/link";
-import { cookies } from "next/headers";
-import { lock, setName, setTheme } from "@/app/actions";
-import PushToggle from "@/components/push-toggle";
-import { listSubjects } from "@/lib/content";
+import { useRef, useState } from "react";
+import { setName, setTheme, signOutAction } from "@/lib/actions";
 import { dayLabel } from "@/lib/day";
-import { pushConfigured } from "@/lib/push";
+import { writeAll } from "@/lib/db";
+import { parseBackup } from "@/lib/import";
+import { applyTheme, currentTheme } from "@/lib/theme";
+import ReminderToggle from "@/components/reminder-toggle";
+import { useAuth, useData } from "@/components/providers";
 import { store } from "@/lib/store";
 
-export const dynamic = "force-dynamic";
+export default function Settings() {
+  useData();
+  const { user } = useAuth();
+  const file = useRef<HTMLInputElement>(null);
+  const [theme, setLocalTheme] = useState(currentTheme());
+  const [message, setMessage] = useState("");
 
-export default async function Settings() {
-  const [cookieStore, name, subjects] = await Promise.all([cookies(), store.name(), listSubjects()]);
-  const dark = cookieStore.get("theme")?.value !== "light";
   const rows = [
-    ["Passcode", process.env.APP_PASSCODE ? "On" : "Off"],
-    ["Timezone", process.env.APP_TZ ?? "Asia/Kolkata"],
+    ["Account", user?.email ?? "Signed in"],
+    ["Timezone", "Asia/Kolkata"],
     ["Day rolls at", "01:30"],
-    ["Storage", process.env.SUPABASE_URL ? "Supabase" : "Local file"],
+    ["Storage", "Firebase"],
   ];
+
+  async function importFile(chosen: File) {
+    try {
+      const { state, logs, sessions } = parseBackup(await chosen.text());
+      if (!window.confirm("Replace everything stored in this account with the file?")) return;
+      await writeAll(state, logs, sessions);
+      setMessage("Imported.");
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "Could not read that file.");
+    }
+  }
 
   return (
     <main className="pt-7">
@@ -27,10 +44,13 @@ export default async function Settings() {
         <h2 id="you" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
           You
         </h2>
-        <form action={setName} className="mt-2 flex gap-2">
+        <form
+          action={(data) => setName(data)}
+          className="mt-2 flex gap-2"
+        >
           <input
             name="name"
-            defaultValue={name}
+            defaultValue={store.name()}
             placeholder="Your name"
             aria-label="Your name"
             className="min-w-0 flex-1 rounded-[10px] border border-rule bg-ash px-3 py-2.5 text-[14px]"
@@ -45,22 +65,25 @@ export default async function Settings() {
         </h2>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {[
-            { value: "light", label: "Paper" },
-            { value: "dark", label: "Black" },
+            { value: "light" as const, label: "Paper" },
+            { value: "dark" as const, label: "Black" },
           ].map((option) => {
-            const active = (option.value === "dark") === dark;
+            const active = theme === option.value;
             return (
-              <form key={option.value} action={setTheme}>
-                <input type="hidden" name="theme" value={option.value} />
-                <button
-                  aria-pressed={active}
-                  className={`press w-full rounded-[10px] border py-3 text-[14px] ${
-                    active ? "border-ink bg-ink text-paper" : "border-rule text-ink-2"
-                  }`}
-                >
-                  {option.label}
-                </button>
-              </form>
+              <button
+                key={option.value}
+                aria-pressed={active}
+                onClick={() => {
+                  applyTheme(option.value);
+                  setTheme(option.value);
+                  setLocalTheme(option.value);
+                }}
+                className={`press w-full rounded-[10px] border py-3 text-[14px] ${
+                  active ? "border-ink bg-ink text-paper" : "border-rule text-ink-2"
+                }`}
+              >
+                {option.label}
+              </button>
             );
           })}
         </div>
@@ -71,7 +94,7 @@ export default async function Settings() {
           Alerts
         </h2>
         <div className="mt-1">
-          <PushToggle configured={pushConfigured()} />
+          <ReminderToggle />
         </div>
       </section>
 
@@ -79,7 +102,7 @@ export default async function Settings() {
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-baseline justify-between border-b border-rule py-3.5">
             <dt className="text-[14px] text-ink-2">{label}</dt>
-            <dd className="text-[14px]">{value}</dd>
+            <dd className="max-w-[60%] truncate text-[14px]">{value}</dd>
           </div>
         ))}
       </dl>
@@ -88,7 +111,7 @@ export default async function Settings() {
         href="/widget"
         className="press mt-8 flex items-center justify-between border-y border-rule py-3.5 text-[14px]"
       >
-        Home screen widget
+        Home screen widgets
         <span className="text-[12px] text-ink-3">Preview</span>
       </Link>
 
@@ -97,7 +120,7 @@ export default async function Settings() {
           Exam dates
         </h2>
         <ul className="mt-1">
-          {subjects.map((s) => (
+          {store.listSubjects().map((s) => (
             <li key={s.id} className="flex items-baseline justify-between border-b border-rule py-3.5">
               <span className="min-w-0 truncate text-[14px]">{s.name}</span>
               <span className="tabular shrink-0 text-[13px] text-ink-2">{dayLabel(s.examDate)}</span>
@@ -106,8 +129,36 @@ export default async function Settings() {
         </ul>
       </section>
 
-      <form action={lock} className="mt-10">
-        <button className="press w-full rounded-[10px] border border-rule py-3 text-[14px]">Lock</button>
+      <section className="mt-8" aria-labelledby="data">
+        <h2 id="data" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+          Data
+        </h2>
+        <button
+          onClick={() => file.current?.click()}
+          className="press mt-2 w-full rounded-[10px] border border-rule py-3 text-[14px] text-ink-2"
+        >
+          Import old data
+        </button>
+        <input
+          ref={file}
+          type="file"
+          accept="application/json,.json"
+          className="sr-only"
+          onChange={(event) => {
+            const chosen = event.target.files?.[0];
+            if (chosen) importFile(chosen);
+          }}
+        />
+        {message && <p className="mt-2 text-[12px] text-ink-3">{message}</p>}
+      </section>
+
+      <form
+        action={async () => {
+          if (window.confirm("Sign out? Signing back in needs a connection.")) await signOutAction();
+        }}
+        className="mt-10"
+      >
+        <button className="press w-full rounded-[10px] border border-rule py-3 text-[14px]">Sign out</button>
       </form>
     </main>
   );

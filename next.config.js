@@ -1,7 +1,7 @@
-const path = require("node:path");
-
 /** @type {import('next').NextConfig} */
 module.exports = {
+  output: "export",
   trailingSlash: true,
-  turbopack: { root: path.resolve(__dirname) },
+  images: { unoptimized: true },
+  turbopack: { root: __dirname },
 };

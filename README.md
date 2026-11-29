@@ -1,56 +1,68 @@
 # Synesis
 
-σύνεσις — understanding, from bringing things together.
+A private, single-person study app. Installable on Android as a standalone APK — no server, no hosting bill. Data lives in Firestore and is cached on the device, so it works offline.
 
-A private, single-user study app for university papers. One person, one phone.
+## Stack
 
-It answers one question: **given the time you have, what should you actually study?**
+- Next.js 15, static export into `out/`
+- Firebase Auth (email/password) + Firestore with persistent local cache
+- Capacitor 8 Android shell
+- Two native Android home-screen widgets, written in Java
+- Locally scheduled reminders (`@capacitor/local-notifications`)
 
-## What it does
-
-- **Triage** — every section of a module ranked by `marks x how often the paper asks`. Priority is arithmetic against a past-paper record, not an LLM's opinion. It also tells you what to skip and what that risks.
-- **Capture in two taps** — the `+` in the tab bar takes either a due item or a log entry. Date chips set the due day. Late work is grey, never red.
-- **Today** — a log heatmap (GitHub's contribution grid), self-study directly under it, due items inside ten days with one-tap done, the project you are building, and the CGPA line.
-- **Log** — what you actually did, one line at a time, grouped by month, with a heatmap and Markdown / PDF export. The day rolls at **01:30**, so a 1am entry belongs to the day you are living.
-- **Self-study** — courses taken for knowledge, not marks. `−` and `+` per course, delete behind a confirm, exportable alongside the log.
-- **Courses and grades** — weighted assessments and a target calculator: what you need on what is left, what is out of reach, and a warning when the weights do not add to 100. The required SGPA for the rest of the degree updates as you type.
-- **Notifications** — a 00:30 nudge only when nothing was logged, and a 01:00 wind-down with what is still due and what you got through.
-- **Widgets** — `/widget` holds the 2×2 and 4×2 home-screen designs to rebuild in Scriptable or KWGT.
-- **Inline demo data** — Environmental Studies (MU, SY Sem II), six modules.
-
-## Running
+## Setup
 
 ```bash
 npm install
-cp .env.example .env.local   # optional: set APP_PASSCODE
-npm run dev
+cp .env.example .env.local   # fill in the Firebase web config
+npm run build                # produces out/
+npm run dev                  # browser build during development
 ```
 
-Without `APP_PASSCODE` the gate is off: deliberate, for local development.
+Firebase console steps: create a project, enable **Authentication → Email/Password** and add your user, create **Firestore** in production mode, and add a Web app to copy the config into `.env.local`. Paste `firebase/firestore.rules` into **Firestore → Rules** and publish. The rules allow only your uid to read or write `synesis/{doc}`.
+
+## Data
+
+One flat collection keeps the snapshot cheap:
+
+```
+synesis/state             name, cgpaTarget, tasks, courses, assessments,
+                          semesters, selfCourses, projects, links, subjects, sections
+synesis/logs-YYYY-MM      { entries: LogEntry[] }
+synesis/sessions-YYYY-MM  { entries: Session[] }
+```
+
+First sign-in on an empty account offers **Import my old data** (the old `.data/db.json`) or **Start fresh**. Import replaces everything in the account. Reinstalling does not need an import — the data is already in Firestore.
+
+## Android
 
 ```bash
-npm test        # day-boundary, triage, target-grade and CGPA maths
-npm run build
+npm run apk        # next build → cap sync → gradle assembleRelease → release/Synesis-1.0.0.apk
 ```
 
-Push notifications need VAPID keys: `npx web-push generate-vapid-keys`, then put both keys in `.env.local`. The cron routes (`/api/cron/reminder`, `/api/cron/nightly`) are wired in `vercel.json` and protected by `CRON_SECRET`.
+Signing uses `android/keystore.properties` and `android/app/synesis-release.jks`. Both are gitignored. **Back up the keystore**: losing it means you cannot update the installed app without uninstalling first.
 
-## Screens
+`org.gradle.java.home` in `android/gradle.properties` points at JDK 21; Capacitor 8 requires it.
 
-`/` Today · `/log` learning log · `/study` timer, subjects, self-study ·
-`/tasks` everything captured · `/grades` courses, assessments, CGPA ·
-`/library` projects and links · `/widget` · `/settings`
+### Widgets
 
-## Storage
+Add **Synesis · Due** or **Synesis · Course** from the home-screen widget picker. The web app writes one small JSON file to the app's private `filesDir` on every snapshot and on resume; Android draws from that file only, with no network code in the widget. Both refresh immediately and Android polls every 30 minutes.
 
-Defaults to a local JSON file at `.data/db.json` so the app boots with no setup.
+- **Due** — upcoming tasks and unmarked assessments, at most four rows.
+- **Course** — the current incomplete self-study course only, with `done/units`.
 
-For real data, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` and run `supabase/schema.sql`. RLS is enabled with **no policies**, so the anon key can read nothing; the server uses the service-role key only. That is what keeps a public deployment private without building an auth system for one person.
+### Reminders
 
-## Design
+Settings → Reminders schedules a local notification at 01:00 daily and Sunday 19:00. Nothing runs while the app is closed; the messages are fixed strings.
 
-Newsreader for display, Geist for everything else, tabular figures on every number. True black by default (this is an OLED phone), warm paper as the option. Cardinal `#8C1515` is the single accent, with warm clay and cool steel only where two things must be told apart. The log is a bare grid: no legend, no counters. Hairlines instead of shadows, no glass, 8pt spacing, 44dp touch targets.
+## What changed from the old server build
 
-## Adding a subject
+Server actions became client functions in `lib/actions.ts`; `middleware.ts`, the passcode, web push, cron routes, Markdown API route, `vercel.json` and the Supabase schema are gone. Course and subject detail pages use query parameters (`?id=`, `?code=`, `?m=`) because a static export cannot pre-render ids that live in Firestore. PDF export becomes clipboard copy inside the APK; the browser build keeps Print.
 
-Use the `+` on Study, or edit `content/subjects.json`. Each section needs `marks` (what a question carries) and `papers` (how many of the last 10 asked it). Those two numbers are the entire priority engine.
+## Checks
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```

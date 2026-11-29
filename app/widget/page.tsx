@@ -1,81 +1,93 @@
+"use client";
+
 import Link from "next/link";
 import Mark from "@/components/mark";
-import { addDays, dayLabel, daysUntil, greeting, streak, studyDay } from "@/lib/day";
-import { logCounts, store } from "@/lib/store";
+import { useData } from "@/components/providers";
+import { dayLabel, daysUntil, studyDay } from "@/lib/day";
 
-export const dynamic = "force-dynamic";
+const status = (day: string) => {
+  const d = daysUntil(day);
+  return d === 0 ? "today" : d === 1 ? "tomorrow" : dayLabel(day);
+};
 
-export default async function Widget() {
+/** The same two payloads the Kotlin providers draw, so what you see here is
+ *  what lands on the home screen. */
+export default function Widget() {
+  const { doc } = useData();
   const today = studyDay();
-  const horizon = addDays(today, 10);
-  const [tasks, assessments, logs, name] = await Promise.all([
-    store.listTasks(),
-    store.listAssessments(),
-    store.listLogs(),
-    store.name(),
-  ]);
+  const { tasks, assessments, selfCourses } = doc.state;
 
   const due = [
-    ...tasks.filter((t) => !t.done && t.dueDay && t.dueDay <= horizon).map((t) => ({ title: t.title, day: t.dueDay! })),
+    ...tasks.filter((t) => !t.done && t.dueDay && t.dueDay >= today).map((t) => ({ title: t.title, day: t.dueDay! })),
     ...assessments
-      .filter((a) => a.score === null && a.dueDay && a.dueDay <= horizon)
+      .filter((a) => a.score === null && a.dueDay && a.dueDay >= today)
       .map((a) => ({ title: a.title, day: a.dueDay! })),
-  ].sort((a, b) => a.day.localeCompare(b.day));
+  ]
+    .sort((a, b) => a.day.localeCompare(b.day))
+    .slice(0, 4);
 
-  const counts = logCounts(logs);
-  const streakDays = streak(new Set(counts.keys()), today);
-  const next = due[0];
+  const course = selfCourses.find((c) => c.done < c.units) ?? selfCourses[0] ?? null;
+  const pct = course ? Math.round((course.done / course.units) * 100) : 0;
 
   return (
     <main className="pt-7">
       <Link href="/settings" className="text-[13px] text-ink-3">
         Settings
       </Link>
-      <h1 className="mt-4 font-display text-[32px] leading-[1.05] tracking-[-0.02em]">Widget</h1>
+      <h1 className="mt-4 font-display text-[32px] leading-[1.05] tracking-[-0.02em]">Widgets</h1>
       <p className="mt-2 max-w-[46ch] text-[13px] leading-relaxed text-ink-2">
-        Rebuild these in Scriptable or KWGT. A PWA cannot draw on the home screen itself.
+        Add either from the Android home screen. Long press, Widgets, Synesis.
       </p>
 
-      <div className="mt-8 flex flex-wrap items-start gap-5">
-        <div className="relative h-[170px] w-[170px] overflow-hidden rounded-[20px] bg-ash p-4 ring-1 ring-ink/10">
-          <Mark size={26} />
-          <p className="tabular mt-3 font-display text-[40px] leading-none">{due.length}</p>
-          <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-ink-3">due</p>
-          <p className="absolute inset-x-4 bottom-3 truncate text-[12px] text-ink-2">
-            {next ? next.title : "Clear"}
-          </p>
-        </div>
-
-        <div className="relative h-[170px] w-[360px] max-w-full overflow-hidden rounded-[20px] bg-ash p-4 ring-1 ring-ink/10">
-          <div className="flex items-start justify-between">
-            <div>
-              <div className="flex items-center gap-2">
-                <Mark size={20} />
-                <span className="text-[13px] font-medium tracking-[-0.01em]">Synesis</span>
-              </div>
-              <p className="mt-2 font-display text-[19px] leading-tight">
-                {greeting()}
-                {name ? `, ${name}` : ""}.
-              </p>
+      <div className="mt-8 space-y-5">
+        <section aria-labelledby="due-widget">
+          <h2 id="due-widget" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+            Due
+          </h2>
+          <div className="mt-2 flex h-[170px] w-[300px] max-w-full flex-col rounded-[20px] bg-ash p-4 ring-1 ring-ink/10">
+            <div className="flex items-center gap-2">
+              <Mark size={20} />
+              <span className="text-[12px]">Upcoming</span>
             </div>
-            <div className="text-right">
-              <p className="tabular font-display text-[26px] leading-none text-accent">{streakDays}</p>
-              <p className="text-[9px] uppercase tracking-[0.12em] text-ink-3">streak</p>
-            </div>
+            <ul className="mt-3 flex-1 space-y-2">
+              {due.map((d) => (
+                <li key={d.title} className="flex items-baseline justify-between gap-3 text-[13px]">
+                  <span className="min-w-0 truncate">{d.title}</span>
+                  <span className="tabular shrink-0 text-[11px] text-ink-3">{status(d.day)}</span>
+                </li>
+              ))}
+              {due.length === 0 && <li className="text-[13px] text-ink-3">Nothing due.</li>}
+            </ul>
           </div>
+        </section>
 
-          <ul className="mt-3 space-y-1">
-            {due.slice(0, 2).map((d) => (
-              <li key={d.title} className="flex items-baseline justify-between gap-3 text-[12px]">
-                <span className="min-w-0 truncate">{d.title}</span>
-                <span className="tabular shrink-0 text-[11px] text-ink-3">
-                  {daysUntil(d.day) === 0 ? "today" : daysUntil(d.day) === 1 ? "tomorrow" : dayLabel(d.day)}
-                </span>
-              </li>
-            ))}
-            {due.length === 0 && <li className="text-[12px] text-ink-3">Nothing due.</li>}
-          </ul>
-        </div>
+        <section aria-labelledby="course-widget">
+          <h2 id="course-widget" className="text-[10px] uppercase tracking-[0.16em] text-ink-3">
+            Self-study
+          </h2>
+          <div className="mt-2 flex h-[170px] w-[300px] max-w-full flex-col rounded-[20px] bg-ash p-4 ring-1 ring-ink/10">
+            <div className="flex items-center gap-2">
+              <Mark size={20} />
+              <span className="text-[12px]">Current course</span>
+            </div>
+            {course ? (
+              <>
+                <p className="mt-4 truncate font-display text-[21px] leading-tight">{course.title}</p>
+                <p className="mt-1 truncate text-[11px] text-ink-3">{course.source}</p>
+                <div className="mt-auto">
+                  <div className="h-[3px] overflow-hidden rounded-full bg-rule">
+                    <div className="h-full bg-accent" style={{ width: `${pct}%` }} />
+                  </div>
+                  <p className="tabular mt-1.5 text-[11px] text-ink-3">
+                    {course.done}/{course.units} · {pct}%
+                  </p>
+                </div>
+              </>
+            ) : (
+              <p className="mt-4 text-[13px] text-ink-3">No active course.</p>
+            )}
+          </div>
+        </section>
       </div>
     </main>
   );

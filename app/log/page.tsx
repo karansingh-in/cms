@@ -1,12 +1,14 @@
+"use client";
+
+import ExportButton from "@/components/export-button";
+import { useData } from "@/components/providers";
 import Link from "next/link";
 import { Trash2 } from "lucide-react";
-import { addLog, removeLog } from "@/app/actions";
+import { addLog, removeLog } from "@/lib/actions";
 import Heatmap from "@/components/heatmap";
 import PrintButton from "@/components/print-button";
 import { dayLabel, studyDay } from "@/lib/day";
 import { logCounts, store } from "@/lib/store";
-
-export const dynamic = "force-dynamic";
 
 const CATEGORIES = ["Course", "Self-study", "Project", "Reading", "Practice", "Talk"];
 const DOT: Record<string, string> = {
@@ -28,8 +30,9 @@ function monthLabel(key: string): string {
   );
 }
 
-export default async function Log() {
-  const logs = await store.listLogs();
+export default function Log() {
+  useData();
+  const logs = store.listLogs();
   const today = studyDay();
   const counts = logCounts(logs);
 
@@ -44,9 +47,7 @@ export default async function Log() {
       <div className="flex items-baseline justify-between">
         <h1 className="font-display text-[34px] leading-[1.05] tracking-[-0.02em]">Log</h1>
         <div className="flex gap-4">
-          <Link href="/api/log/export" className="text-[12px] text-ink-3 underline decoration-rule underline-offset-4 hover:text-ink">
-            Markdown
-          </Link>
+          <ExportButton />
           <PrintButton>PDF</PrintButton>
         </div>
       </div>

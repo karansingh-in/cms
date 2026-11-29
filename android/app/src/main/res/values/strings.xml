@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Synesis</string>
+    <string name="title_activity_main">Synesis</string>
+    <string name="package_name">com.karansingh.synesis</string>
+    <string name="custom_url_scheme">com.karansingh.synesis</string>
+    <string name="due_widget_label">Synesis · Due</string>
+    <string name="course_widget_label">Synesis · Course</string>
+</resources>

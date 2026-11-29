@@ -1,5 +1,7 @@
 node_modules
 .next
+out
+public/manifest.webmanifest
 .data
 .env*.local
 .env
@@ -7,4 +9,14 @@ node_modules
 next-env.d.ts
 
 .playwright-mcp
-*.png
+
+# Generated native output and signing material
+android/.gradle/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/local.properties
+android/keystore.properties
+android/app/synesis-release.jks
+assets/
+release/

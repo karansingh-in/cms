@@ -3,8 +3,10 @@
 import { BookOpen, GraduationCap, Library, Plus, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
-import { addLog, addTask } from "@/app/actions";
+import { useRef, useState, useTransition } from "react";
+import { addLog, addTask } from "@/lib/actions";
+import { store } from "@/lib/store";
+import { useData } from "./providers";
 import { addDays, dayLabel, studyDay } from "@/lib/day";
 
 const tabs = [
@@ -14,19 +16,9 @@ const tabs = [
   { href: "/library", label: "Library", icon: Library },
 ];
 
-/** Tell the phone something landed, if the user allowed it. */
-async function notify(title: string, body: string) {
-  if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
-  try {
-    const reg = await navigator.serviceWorker?.getRegistration();
-    if (reg) await reg.showNotification(title, { body, icon: "/icon.svg", badge: "/icon.svg" });
-    else new Notification(title, { body });
-  } catch {
-    /* notifications are a bonus, never a blocker */
-  }
-}
-
-export default function TabBar({ courses }: { courses: { id: string; name: string }[] }) {
+export default function TabBar() {
+  useData();
+  const courses = store.listCourses();
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -35,11 +27,8 @@ export default function TabBar({ courses }: { courses: { id: string; name: strin
   const [due, setDue] = useState(studyDay());
   const [pending, start] = useTransition();
 
-  useEffect(() => {
-    navigator.serviceWorker?.register("/sw.js").catch(() => {});
-  }, []);
 
-  if (pathname === "/unlock") return null;
+  if (pathname === "/login" || pathname === "/unlock") return null;
 
   const today = studyDay();
   const tomorrow = addDays(today, 1);
@@ -107,7 +96,6 @@ export default function TabBar({ courses }: { courses: { id: string; name: strin
                 await addTask(data);
                 const title = String(data.get("title") ?? "");
                 const day = String(data.get("dueDay") ?? "");
-                notify("Added to due", day ? `${title} · ${dayLabel(day)}` : title);
                 form.current?.reset();
                 setDue(studyDay());
                 if (date.current) date.current.value = studyDay();
@@ -182,7 +170,6 @@ export default function TabBar({ courses }: { courses: { id: string; name: strin
             action={(data) =>
               start(async () => {
                 await addLog(data);
-                notify("Logged", String(data.get("text") ?? ""));
                 form.current?.reset();
                 dialog.current?.close();
               })
